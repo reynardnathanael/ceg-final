@@ -1,0 +1,171 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+use App\Bulan;
+use App\Setting;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::middleware(['auth'])->group(function(){
+	Route::get('/', function () {
+		if (Auth::user()->role != "peserta") {
+			return redirect(route('admin.dashboard'));
+		} else {
+			return redirect(route('peserta.home'));
+		}
+	});
+
+	Route::name('admin.')->group(function () {
+		Route::get('/dashboard', 'AdminController@index')->name('dashboard');
+		Route::get('/peserta', 'AdminController@peserta')->name('peserta');
+
+		Route::post('/update/rnd', 'AdminController@update_rnd')->name('update.rnd');
+		Route::post('/update/spv', 'AdminController@update_spv')->name('update.spv');
+		Route::post('/update/factory', 'AdminController@update_factory')->name('update.factory');
+		Route::post('/get/factory/primer', 'AdminController@get_factory_primer')->name('get.factory.primer');
+		Route::post('/get/factory/calc', 'AdminController@get_factory_calc')->name('get.factory.calc');
+
+		Route::name('peserta.')->group(function () {
+			Route::post('/update/saldo', 'AdminController@update_saldo')->name('update.saldo');
+			Route::post('/update/gdrive', 'AdminController@update_gdrive')->name('update.gdrive');
+
+			Route::name('view.')->group(function () {
+				Route::post('/history_grocery/v', 'AdminController@view_history_grocery')->name('history_grocery');
+				Route::post('/history_bank/v', 'AdminController@view_history_bank')->name('history_bank');
+				Route::post('/history_rnd/v', 'AdminController@view_history_rnd')->name('history_rnd');
+				Route::post('/history_spv/v', 'AdminController@view_history_spv')->name('history_spv');
+				Route::post('/history_dist/v', 'AdminController@view_history_dist')->name('history_dist');
+				Route::post('/history_factory/v', 'AdminController@view_history_factory')->name('history_factory');
+				Route::post('/inventory/v', 'AdminController@view_inventory')->name('inventory');
+				Route::post('/rank/v', 'AdminController@view_rank')->name('rank');
+			});
+		});
+
+		Route::name('add.')->group(function () {
+			Route::post('/bulan', 'AdminController@add_bulan')->name('bulan');
+			Route::post('/barang', 'AdminController@add_barang')->name('barang');
+			Route::post('/harga_produk', 'AdminController@add_harga_produk')->name('harga_produk');
+			Route::post('/minus_rnd', 'AdminController@add_minus_rnd')->name('minus_rnd');
+			Route::post('/resep', 'AdminController@add_resep')->name('resep');
+		});
+
+		Route::name('view.')->group(function () {
+			Route::post('/harga_produk/v', 'AdminController@view_harga_produk')->name('harga_produk');
+			Route::post('/resep/v', 'AdminController@view_resep')->name('resep');
+			Route::post('/bulan/v', 'AdminController@view_bulan')->name('bulan');
+			Route::post('/barang/v', 'AdminController@view_barang')->name('barang');
+			Route::post('/minus_rnd/v', 'AdminController@view_minus_rnd')->name('minus_rnd');
+			Route::post('/setting/v', 'AdminController@view_setting')->name('setting');
+		});
+
+		Route::name('update.')->group(function () {
+			Route::post('/harga_produk/u', 'AdminController@update_harga_produk')->name('harga_produk');
+			Route::post('/resep/u', 'AdminController@update_resep')->name('resep');
+			Route::post('/bulan/u', 'AdminController@update_bulan')->name('bulan');
+			Route::post('/barang/u', 'AdminController@update_barang')->name('barang');
+			Route::post('/minus_rnd/u', 'AdminController@update_minus_rnd')->name('minus_rnd');
+			Route::post('/setting/u', 'AdminController@update_setting')->name('setting');
+		});
+	});
+
+	Route::name('peserta.')->group(function () {
+		Route::get('/home', 'PesertaController@index')->name('home');
+
+		$game = Setting::where('nama', 'game')->first();
+		$now = date('H:i:s');
+		$bulan_now = Bulan::where('jam_mulai', '<=', $now)->where('jam_selesai', '>=', $now)->first();
+		if ($game->value == 'available' && $bulan_now != null) {
+			if ($bulan_now->nama != "baca_modul" && $bulan_now->nama != "prep_presentasi") {
+				Route::get('/inventory', 'PesertaController@inventory')->name('inventory');
+
+				Route::get('/grocery/{status?}', 'PesertaController@grocery')->name('grocery');
+				Route::post('/grocery/jualbeli/submit', 'PesertaController@grocery_post')->name('grocery.post');
+				Route::post('/grocery/getPrice', 'PesertaController@grocery_getPrice')->name('grocery.getPrice');
+
+				Route::get('/bank', 'PesertaController@bank')->name('bank');
+				Route::post('/bank/post', 'PesertaController@bank_post')->name('bank.post');
+
+				Route::get('/rnd', 'PesertaController@rnd')->name('rnd');
+				
+				Route::get('/distributor', 'PesertaController@distributor')->name('distributor');
+				Route::post('/distributor/post', 'PesertaController@distributor_post')->name('distributor.post');
+
+				Route::get('/supervisor', 'PesertaController@supervisor')->name('supervisor');
+
+				Route::get('/factory', 'PesertaController@factory')->name('factory');
+			} else {
+				Route::get('/inventory', function(){
+					return redirect(route('peserta.home'));
+				})->name('inventory');
+	
+				Route::get('/grocery/{status?}', function(){
+					return redirect(route('peserta.home'));
+				})->name('grocery');
+	
+				Route::get('/bank', function(){
+					return redirect(route('peserta.home'));
+				})->name('bank');
+	
+				Route::get('/rnd', function(){
+					return redirect(route('peserta.home'));
+				})->name('rnd');
+				
+				Route::get('/distributor', function(){
+					return redirect(route('peserta.home'));
+				})->name('distributor');
+	
+				Route::get('/supervisor', function(){
+					return redirect(route('peserta.home'));
+				})->name('supervisor');
+	
+				Route::get('/factory', function(){
+					return redirect(route('peserta.home'));
+				})->name('factory');
+			}
+		} else {
+		    Route::get('/inventory', function(){
+				return redirect(route('peserta.home'));
+			})->name('inventory');
+
+			Route::get('/grocery/{status?}', function(){
+				return redirect(route('peserta.home'));
+			})->name('grocery');
+
+			Route::get('/bank', function(){
+				return redirect(route('peserta.home'));
+			})->name('bank');
+
+			Route::get('/rnd', function(){
+				return redirect(route('peserta.home'));
+			})->name('rnd');
+			
+			Route::get('/distributor', function(){
+				return redirect(route('peserta.home'));
+			})->name('distributor');
+
+			Route::get('/supervisor', function(){
+				return redirect(route('peserta.home'));
+			})->name('supervisor');
+
+			Route::get('/factory', function(){
+				return redirect(route('peserta.home'));
+			})->name('factory');
+		}
+	});
+});
+
+Route::get('/maintenance', function () {
+	return view('maintenance');
+});
+
+Auth::routes(['register' => false]);
