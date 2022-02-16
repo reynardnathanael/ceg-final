@@ -66,7 +66,7 @@
 			<br>
 			<h4>Link Google Drive Pengumpulan File :<br><a target="_blank" href="{{Auth::user()->gdrive}}">{{Auth::user()->gdrive}}</a></h4>
 			<br>
-			<h4>Link Stencils :<br><a target="_blank" href="{{$stencil->value}}">{{$stencil->value}}</a></h4>
+			{{-- <h4>Link Stencils :<br><a target="_blank" href="{{$stencil->value}}">{{$stencil->value}}</a></h4> --}}
 		</div>
 	@endif
 </div>
