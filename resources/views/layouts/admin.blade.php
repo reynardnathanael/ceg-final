@@ -9,7 +9,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>Admin CEG 2021</title>
+    <title>Admin CEG 2022</title>
 
     <!-- Custom fonts for this template-->
     <link href="{{asset('admin/vendor/fontawesome-free/css/all.min.css')}}" rel="stylesheet" type="text/css">
@@ -87,7 +87,7 @@
 
                     <!-- Topbar Search -->
                     <div class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100">
-						CEG 2021 - Penjaga Pos
+						CEG 2022 - Penjaga Pos
 						<br><font class="font-weight-bold">Bulan : @if ($currMonth != null) {{$currMonth->nama}} ({{$currMonth->jam_mulai}} - {{$currMonth->jam_selesai}}) @else - @endif</font>
                     </div>
 

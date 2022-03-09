@@ -6,7 +6,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
     <link rel="shortcut icon" href="{{asset("mainweb/images/icon/title_icon.ico")}}">
-    <title>CEG 2021 - Final</title>
+    <title>CEG 2022 - Final</title>
 
     <link rel="stylesheet" href="{{asset('mainweb/css/bootstrap.min.css')}}">
     <link rel="stylesheet" href="{{asset('mainweb/css/unicons.css')}}">

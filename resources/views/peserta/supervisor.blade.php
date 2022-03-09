@@ -8,6 +8,7 @@
 <div class="row d-flex justify-content-center">
 	<div class="col-12 mb-2 text-center">
 		<h4>- History Supervisor -</h4>
+		<h5><a target="_blank" rel="noopener" href="{{$setting_link->value}}">Link Zoom Supervisor</a></h5>
 	</div>
 	@if (count($history) > 0)
 		<div class="col-8">

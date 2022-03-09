@@ -415,13 +415,14 @@ class PesertaController extends Controller
 	public function supervisor(){
 		$this->authorize('peserta');
 		$now = date('H:i:s');
+		$setting_link = Setting::where('nama', 'link_supervisor')->first();
 		$bulan_now = Bulan::where('jam_mulai', '<=', $now)->where('jam_selesai', '>=', $now)->first();
 		if (strtolower($bulan_now->nama) == 'mei') {
 			return redirect(route('peserta.home'));
 		}
 		$location = 'supervisor';
 		$history = HistorySpvRnd::where('users_id', Auth::user()->id)->where('status', 'spv')->get();
-		return view('peserta.supervisor', compact('location', 'history'));
+		return view('peserta.supervisor', compact('location', 'history', 'setting_link'));
 	}
 
 	public function factory(){
