@@ -63,17 +63,17 @@ https://www.tooplate.com/view/2115-marvel
 								<li class="nav-item">
 									<a href="{{route('peserta.bank')}}" class="nav-link"><span data-hover="Bank" @if($location == 'bank') style="color: #3ffbbe;" @endif>Bank</span></a>
 								</li>
-								<li class="nav-item">
+								{{-- <li class="nav-item">
 									<a href="{{route('peserta.rnd')}}" class="nav-link"><span data-hover="R&D" @if($location == 'rnd') style="color: #3ffbbe;" @endif>R&D</span></a>
 								</li>
 								@if (strtolower($currMonth->nama) != 'mei')
 									<li class="nav-item">
 										<a href="{{route('peserta.distributor')}}" class="nav-link"><span data-hover="Distributor" @if($location == 'distributor') style="color: #3ffbbe;" @endif>Distributor</span></a>
 									</li>
-									<li class="nav-item">
-										<a href="{{route('peserta.supervisor')}}" class="nav-link"><span data-hover="Supervisor" @if($location == 'supervisor') style="color: #3ffbbe;" @endif>Supervisor</span></a>
-									</li>
-								@endif
+								@endif --}}
+								<li class="nav-item">
+									<a href="{{route('peserta.supervisor')}}" class="nav-link"><span data-hover="Supervisor" @if($location == 'supervisor') style="color: #3ffbbe;" @endif>Supervisor</span></a>
+								</li>
 								<li class="nav-item">
 									<a href="{{route('peserta.factory')}}" class="nav-link"><span data-hover="Factory" @if($location == 'factory') style="color: #3ffbbe;" @endif>Factory</span></a>
 								</li>

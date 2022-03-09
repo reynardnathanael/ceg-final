@@ -64,7 +64,7 @@
 			<h5>Belum pernah melakukan transaksi di Bank</h5>
 		@endif
 	</div>
-	@for ($i = 1; $i <= 3; $i++)
+	@for ($i = 1; $i <= 2; $i++)
 	<div class="col-4 my-3 mb-2 text-center">
 		<h5>Hutang ke-{{$i}} : <font class="text-white">{{number_format($arr_hutang[$i])}}</font></h5>
 	</div>
