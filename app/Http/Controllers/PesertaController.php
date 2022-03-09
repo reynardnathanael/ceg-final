@@ -173,6 +173,10 @@ class PesertaController extends Controller
 		$location = 'bank';
 		$history = HistoryBank::where('users_id', Auth::user()->id)->orderBy('transaksi_ke', 'asc')->get();
 		$pinjaman = HistoryBank::where('users_id', Auth::user()->id)->orderBy('transaksi_ke', 'asc')->groupBy('transaksi_ke')->select('transaksi_ke')->get();
+		$bukti_bayar = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', 1)->where('status', 'bayar')->sum('harga');
+		$pinjaman_terakhir = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', 1)->where('status', 'pinjam')->first();
+		$pinjaman_terakhir = $pinjaman_terakhir->harga;
+		$hutang = $pinjaman_terakhir - $bukti_bayar;
 		$arr_hutang = array();
 		for ($i=1; $i <= 3 ; $i++) { 
 			$hist_pinjam = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', $i)->where('status', 'pinjam')->sum('harga');
@@ -180,7 +184,8 @@ class PesertaController extends Controller
 			$arr_hutang[$i] = $hist_pinjam - $hist_bayar;
 		}
 		$setting = Setting::where('nama', 'like', 'bank_max%')->orderBy('nama')->get();
-		return view('peserta.bank', compact('location', 'history', 'pinjaman', 'setting', 'arr_hutang'));
+		
+		return view('peserta.bank', compact('location', 'history', 'pinjaman', 'setting', 'arr_hutang', 'hutang'));
 	}
 
 	public function bank_post(Request $request){

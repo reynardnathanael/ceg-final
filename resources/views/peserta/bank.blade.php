@@ -62,6 +62,7 @@
 			</table>
 		@else
 			<h5>Belum pernah melakukan transaksi di Bank</h5>
+			
 		@endif
 	</div>
 	@for ($i = 1; $i <= 2; $i++)
@@ -77,10 +78,10 @@
 				<input type="number" class="form-control" name="saldo" min="1"
 				@if (count($pinjaman) < 1)
 					max="{{$setting[0]->value}}"
-				@elseif(count($pinjaman) < 2)
+				@elseif(count($pinjaman) < 2 && $hutang == 0)
 					max="{{$setting[1]->value}}"
-				@elseif(count($pinjaman) < 3)
-					max="{{$setting[2]->value}}"
+				@elseif(count($pinjaman) < 2 && $hutang > 0)
+					max="50000"
 				@else
 					max="0"
 				@endif required>
