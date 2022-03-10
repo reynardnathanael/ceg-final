@@ -99,7 +99,7 @@ https://www.tooplate.com/view/2115-marvel
 				<div>
 					<ul class="navbar-nav mx-auto">
 						<li class="nav-item">
-							<a href="{{url('login')}}" class="nav-link"><span data-hover="Login - Final CEG 2021">Login - Final CEG 2021</span></a>
+							<a href="{{url('login')}}" class="nav-link"><span data-hover="Login - Final CEG 2021">Login - Final CEG 2022</span></a>
 						</li>
 					</ul>
 				</div>
@@ -123,7 +123,7 @@ https://www.tooplate.com/view/2115-marvel
 						<br>
 						({{$currMonth->jam_mulai}} - {{$currMonth->jam_selesai}})
 					@else
-						Current Month : {{$currMonth->nama}} ({{$currMonth->jam_mulai}} - {{$currMonth->jam_selesai}})
+						Current Season : {{$currMonth->nama}} ({{$currMonth->jam_mulai}} - {{$currMonth->jam_selesai}})
 					@endif 		
 				@else 
 					Factory Rush telah selesai !<br>Silakan logout.

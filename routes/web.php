@@ -32,6 +32,8 @@ Route::middleware(['auth'])->group(function () {
 		Route::post('/update/rnd', 'AdminController@update_rnd')->name('update.rnd');
 		Route::post('/update/spv', 'AdminController@update_spv')->name('update.spv');
 		Route::post('/update/factory', 'AdminController@update_factory')->name('update.factory');
+		Route::post('/update/gathertown/alat', 'AdminController@update_gathertown_alat')->name('update.gathertown.alat');
+		Route::post('/update/gathertown/bahan', 'AdminController@update_gathertown_bahan')->name('update.gathertown.bahan');
 		Route::post('/get/factory/primer', 'AdminController@get_factory_primer')->name('get.factory.primer');
 		Route::post('/get/factory/calc', 'AdminController@get_factory_calc')->name('get.factory.calc');
 

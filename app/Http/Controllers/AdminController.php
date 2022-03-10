@@ -31,10 +31,15 @@ class AdminController extends Controller
 			$minus_rnd = MinusRnd::orderBy('jml')->get();
 			$setting = Setting::all();
 			return view('admin.dashboard', compact('bulan', 'barang', 'minus_rnd', 'setting', 'produk', 'bahan'));
-		} elseif (Auth::user()->role == 'rnd' || Auth::user()->role == 'factory') {
+		} elseif (Auth::user()->role == 'rnd' || Auth::user()->role == 'factory' ) {
 			$tim = User::where('role', 'peserta')->get();
 			$produk = Barang::where('jenis', 'produk')->get();
 			return view('admin.dashboard', compact('tim', 'produk'));
+		} elseif (Auth::user()->role == 'gathertown'){
+			$tim = User::where('role', 'peserta')->get();
+			$alat = Barang::where('jenis', 'alat')->get();
+			$bahan = Barang::where('jenis', 'bahan')->get();
+			return view('admin.dashboard', compact('tim', 'alat', 'bahan'));
 		} elseif (Auth::user()->role == 'supervisor') {
 			$tim = User::where('role', 'peserta')->get();
 			$now = date('H:i:s');
@@ -499,6 +504,47 @@ class AdminController extends Controller
 		
 		$produk = Inventoris::where('users_id', $request->tim)->where('barang_id', $request->produk)->first();
 		return redirect()->back()->with('success', 'Produk '.$produk->nama.' berhasil diproduksi ! Waktu selesai produksi : '.$new->jam_selesai);
+	}
+
+	public function update_gathertown_alat(Request $request){
+		//dd($request);
+		$this->authorize('admin');
+	
+		$alat = Inventoris::where('users_id', $request->tim)->where('barang_id', $request->alat)->first();
+		if ($alat != null) {
+			$alat->tdk_terpakai += 1;
+			$alat->save();
+		} else {
+			$new = new Inventoris;
+			$new->users_id = $request->tim;
+			$new->barang_id = $request->alat;
+			$new->tdk_terpakai = 1;
+			$new->terpakai = 0;
+			$new->save();
+		}
+		
+		$alat = Inventoris::where('users_id', $request->tim)->where('barang_id', $request->alat)->first();
+		return redirect()->back()->with('success', 'Alat '.$alat->nama.' berhasil ditambahkan !');
+	}
+
+	public function update_gathertown_bahan(Request $request){
+		$this->authorize('admin');
+	
+		$bahan = Inventoris::where('users_id', $request->tim)->where('barang_id', $request->bahan)->first();
+		if ($bahan != null) {
+			$bahan->tdk_terpakai += 1;
+			$bahan->save();
+		} else {
+			$new = new Inventoris;
+			$new->users_id = $request->tim;
+			$new->barang_id = $request->bahan;
+			$new->tdk_terpakai = 1;
+			$new->terpakai = 0;
+			$new->save();
+		}
+		
+		$bahan = Inventoris::where('users_id', $request->tim)->where('barang_id', $request->alat)->first();
+		return redirect()->back()->with('success', 'Bahan '.$alat->nama.' berhasil ditambahkan !');
 	}
 
 	public function get_factory_primer(Request $request){
