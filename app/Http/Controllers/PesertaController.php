@@ -447,39 +447,19 @@ class PesertaController extends Controller
 		return view('peserta.flip-card', compact('location','barang'));
 	}
 
-	public function flip_post(Request $request){
+	public function flip_post($var){
 		$this->authorize('peserta');
-		foreach ($request->arr_id as $key => $value) {
-			if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0) {
-				$barang = Barang::find($value);
-			}
+		$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $var)->first();
+		if ($old != null) {
+			$old->tdk_terpakai += 1;
+			$old->save();
 		}
-		$now = date('H:i:s');
-		$bulan_now = Bulan::where('jam_mulai', '<=', $now)->where('jam_selesai', '>=', $now)->first();
-
-		foreach ($request->arr_id as $key => $value) {
-			if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0) {
-				$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $value)->first();
-				if ($old != null) {
-					$old->tdk_terpakai += $request->arr_qty[$key];
-					$old->save();
-				} else {
-					$new = new Inventoris;
-					$new->users_id = Auth::user()->id;
-					$new->barang_id = $value;
-					$new->tdk_terpakai = $request->arr_qty[$key];
-					$new->save();
-				}
-				$barang = Barang::find($value);
-				$history = new HistoryGrocery;
-				$history->barang_id = $value;
-				$history->users_id = Auth::user()->id;
-				$history->status = 'beli';
-				$history->jml = $request->arr_qty[$key];
-				$history->harga = $barang->harga_beli * $request->arr_qty[$key];
-				$history->bulan_id = $bulan_now->id;
-				$history->save();
-			}
+		else {
+			$new = new Inventoris;
+			$new->users_id = Auth::user()->id;
+			$new->barang_id = $var;
+			$new->tdk_terpakai = 1;
+			$new->save();
 		}
 		return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
 	}
