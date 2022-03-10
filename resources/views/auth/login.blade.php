@@ -14,7 +14,7 @@
 						<img src="{{asset('mainweb/images/maskot/maskotsamping.png')}}" class="img-fluid" width=250 alt="png image" id="login-header-image">
 					</div>
 					<div class="col-md-6">
-						<h3>CEG 2021 Final Stage</h3>
+						<h3>CEG 2022 Final Stage</h3>
 						<form method="POST" action="{{ route('login') }}" class="contact-form">
 							@csrf
 							<div><input type="email" class="form-control @error('email') is-invalid @enderror" name="email" placeholder="Email Address">

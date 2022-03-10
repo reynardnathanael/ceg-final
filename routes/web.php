@@ -40,7 +40,7 @@ Route::middleware(['auth'])->group(function () {
 			Route::post('/update/gdrive', 'AdminController@update_gdrive')->name('update.gdrive');
 
 			Route::name('view.')->group(function () {
-				Route::post('/history_grocery/v', 'AdminController@view_history_grocery')->name('history_grocery');
+				Route::post('/history_thrift/v', 'AdminController@view_history_thrift')->name('history_thrift');
 				Route::post('/history_bank/v', 'AdminController@view_history_bank')->name('history_bank');
 				Route::post('/history_rnd/v', 'AdminController@view_history_rnd')->name('history_rnd');
 				Route::post('/history_spv/v', 'AdminController@view_history_spv')->name('history_spv');
@@ -88,14 +88,20 @@ Route::middleware(['auth'])->group(function () {
 			if ($bulan_now->nama != "baca_modul" && $bulan_now->nama != "prep_presentasi") {
 				Route::get('/inventory', 'PesertaController@inventory')->name('inventory');
 
-				Route::get('/grocery/{status?}', 'PesertaController@grocery')->name('grocery');
-				Route::post('/grocery/jualbeli/submit', 'PesertaController@grocery_post')->name('grocery.post');
-				Route::post('/grocery/getPrice', 'PesertaController@grocery_getPrice')->name('grocery.getPrice');
+				Route::get('/thrift/{status?}', 'PesertaController@thrift')->name('thrift');
+				Route::post('/thrift/jualbeli/submit', 'PesertaController@thrift_post')->name('thrift.post');
+				Route::post('/thrift/getPrice', 'PesertaController@thrift_getPrice')->name('thrift.getPrice');
 
 				Route::get('/bazaar/{status?}', 'PesertaController@bazaar')->name('bazaar');
 				Route::post('/bazaar/jualbeli/submit', 'PesertaController@bazaar_post')->name('bazaar.post');
 				Route::post('/bazaar/getPrice', 'PesertaController@bazaar_getPrice')->name('bazaar.getPrice');
 
+				Route::group(['middleware' => 'prevent-back-history'],function(){
+					Auth::routes();
+					Route::get('/flip-card', 'PesertaController@flip')->name('flip-card');
+					Route::post('/flip-card/submit/{var?}', 'PesertaController@flip_post')->name('flip-card.post');
+				});
+				
 				Route::get('/bank', 'PesertaController@bank')->name('bank');
 				Route::post('/bank/post', 'PesertaController@bank_post')->name('bank.post');
 
@@ -112,9 +118,9 @@ Route::middleware(['auth'])->group(function () {
 					return redirect(route('peserta.home'));
 				})->name('inventory');
 
-				Route::get('/grocery/{status?}', function () {
+				Route::get('/thrift/{status?}', function () {
 					return redirect(route('peserta.home'));
-				})->name('grocery');
+				})->name('thrift');
 
 				Route::get('/bazaar/{status?}', function () {
 					return redirect(route('peserta.home'));
@@ -145,9 +151,9 @@ Route::middleware(['auth'])->group(function () {
 				return redirect(route('peserta.home'));
 			})->name('inventory');
 
-			Route::get('/grocery/{status?}', function () {
+			Route::get('/thrift/{status?}', function () {
 				return redirect(route('peserta.home'));
-			})->name('grocery');
+			})->name('thrift');
 
 			Route::get('/bazaar/{status?}', function () {
 				return redirect(route('peserta.home'));

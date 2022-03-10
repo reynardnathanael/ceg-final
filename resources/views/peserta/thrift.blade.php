@@ -2,7 +2,7 @@
 
 @section('style')
 <style>
-	.btn-grocery{
+	.btn-thrift{
 		font-size: 3em;
 		font-weight: bold;
 		color: #231f1e !important;
@@ -10,7 +10,7 @@
 		width: 200px;
 		border-radius: 50px;
 	}
-	.btn-grocery:hover{
+	.btn-thrift:hover{
 		color: #3ffbbe !important;
 		background-color: #231f1e;
 	}
@@ -41,15 +41,15 @@
 @if ($status == null)
 	<div class="row text-center mb-4">
 		<div class="col d-flex justify-content-center">
-			<a class="btn-grocery" href="{{route('peserta.grocery', 'beli')}}">Beli</a>
+			<a class="btn-thrift" href="{{route('peserta.thrift', 'beli')}}">Beli</a>
 		</div>
-		{{-- <div class="col d-flex justify-content-center">
-			<a class="btn-grocery" href="{{route('peserta.grocery', 'jual')}}">Jual</a>
-		</div> --}}
+		<div class="col d-flex justify-content-center">
+			<a class="btn-thrift" href="{{route('peserta.thrift', 'jual')}}">Jual</a>
+		</div>
 	</div>
 	<div class="row d-flex justify-content-center">
 		<div class="col-12 text-center">
-			<h3>- History Grocery -</h3>
+			<h3>- History Thrift -</h3>
 		</div>
 		<div class="col-12">
 			<table class="table table-sm" id="myTable">
@@ -87,7 +87,7 @@
 		</div>
 	</div>
 @elseif ($status == 'beli')
-	<form action="{{route('peserta.grocery.post')}}" method="post">
+	<form action="{{route('peserta.thrift.post')}}" method="post">
 		@csrf
 		<input type="hidden" name="status" value="beli">
 		<div class="row">
@@ -96,6 +96,7 @@
 					<thead>
 						<tr>
 							<th>Nama Alat</th>
+							<th>Stok</th>
 							<th style="width: 120px">Harga Beli</th>
 							<th style="width: 100px" class="text-center">Jumlah</th>
 							<th class="text-center">Subtotal</th>
@@ -104,15 +105,16 @@
 					<tbody>
 						@if (count($barang) > 0)
 							@foreach ($barang as $item)
-								@if ($item->jenis == 'alat')
+								@if ($item->barang->jenis == 'alat')
 									<tr>
-										<td>{{$item->nama}}</td>
-										<td>{{number_format($item->harga_beli)}} / {{$item->keterangan}}</td>
+										<td>{{$item->barang->nama}}</td>
+										<td>{{$item->jml}}</td>
+										<td>{{number_format($item->barang->harga_beli*0.75)}} / {{$item->barang->keterangan}}</td>
 										<td>
-											<input type="hidden" name="arr_id[]" value="{{$item->id}}">
-											<input type="number" class="form-control input_qty" id_barang="{{$item->id}}" name="arr_qty[]" min="1">
+											<input type="hidden" name="arr_id[]" value="{{$item->barang->id}}">
+											<input type="number" class="form-control input_qty" id_barang="{{$item->barang->id}}" name="arr_qty[]" min="1" max={{$item->jml}}>
 										</td>
-										<td class="text-center" id="subtotal_{{$item->id}}">0</td>
+										<td class="text-center" id="subtotal_{{$item->barang->id}}">0</td>
 									</tr>
 								@endif
 							@endforeach
@@ -125,6 +127,7 @@
 					<thead>
 						<tr>
 							<th>Nama Bahan</th>
+							<th>Stok</th>
 							<th>Harga Beli</th>
 							<th style="width: 100px" class="text-center">Jumlah</th>
 							<th class="text-center">Subtotal</th>
@@ -133,15 +136,16 @@
 					<tbody>
 						@if (count($barang) > 0)
 							@foreach ($barang as $item)
-								@if ($item->jenis == 'bahan' && $item->nama != "Karagenan")
+								@if ($item->barang->jenis == 'bahan' && $item->barang()->nama != "Karagenan")
 									<tr>
-										<td>{{$item->nama}}</td>
-										<td style="width: 120px">{{number_format($item->harga_beli)}} / {{$item->keterangan}}</td>
+										<td>{{$item->barang->nama}}</td>
+										<td>{{$item->jml}}</td>
+										<td style="width: 120px">{{number_format($item->barang->harga_beli*0.75)}} / {{$item->barang->keterangan}}</td>
 										<td>
-											<input type="hidden" name="arr_id[]" value="{{$item->id}}">
-											<input type="number" class="form-control input_qty" id_barang="{{$item->id}}" name="arr_qty[]" min="1">
+											<input type="hidden" name="arr_id[]" value="{{$item->barang->id}}">
+											<input type="number" class="form-control input_qty" id_barang="{{$item->barang->id}}" name="arr_qty[]" min="1" max={{$item->jml}}>
 										</td>
-										<td class="text-center" id="subtotal_{{$item->id}}">0</td>
+										<td class="text-center" id="subtotal_{{$item->barang->id}}">0</td>
 									</tr>
 								@endif
 							@endforeach
@@ -157,12 +161,12 @@
 		</div> --}}
 		<div class="row text-center">
 			<div class="col d-flex justify-content-center">
-				<button class="btn btn-grocery" type="submit">Beli</button>
+				<button class="btn btn-thrift" type="submit">Beli</button>
 			</div>
 		</div>
 	</form>
 @elseif ($status == 'jual')
-	<form action="{{route('peserta.grocery.post')}}" method="post">
+	<form action="{{route('peserta.thrift.post')}}" method="post">
 		@csrf
 		<input type="hidden" name="status" value="jual">
 		<div class="row">
@@ -183,7 +187,7 @@
 									<tr>
 										<td>{{$item->barang->nama}}</td>
 										<td>{{$item->tdk_terpakai}}</td>
-										<td>{{number_format($item->barang->harga_jual)}} / {{$item->barang->keterangan}}</td>
+										<td>{{number_format($item->barang->harga_beli*0.5)}} / {{$item->barang->keterangan}}</td>
 										<td>
 											<input type="hidden" name="arr_id[]" value="{{$item->barang->id}}">
 											<input type="number" class="form-control" name="arr_qty[]" max="{{$item->tdk_terpakai}}" min="1">
@@ -216,7 +220,7 @@
 									<tr>
 										<td>{{$item->barang->nama}}</td>
 										<td>{{round($item->tdk_terpakai, 2)}}</td>
-										<td>{{number_format($item->barang->harga_jual)}} / {{$item->barang->keterangan}}</td>
+										<td>{{number_format($item->barang->harga_beli*0.5)}} / {{$item->barang->keterangan}}</td>
 										<td>
 											<input type="hidden" name="arr_id[]" value="{{$item->barang->id}}">
 											<input type="number" class="form-control" name="arr_qty[]" max="{{$item->tdk_terpakai}}" min="1">
@@ -236,7 +240,7 @@
 		<div class="row text-center">
 			<div class="col d-flex justify-content-center">
 				@if (count($inventory) > 0)
-				<button class="btn btn-grocery" type="submit">Jual</button>
+				<button class="btn btn-thrift" type="submit">Jual</button>
 				@endif
 			</div>
 		</div>
@@ -252,7 +256,7 @@
 		$('#subtotal_'+id_barang).html("<img height=\"30\" src=\"{{asset('mainweb/images/loading.gif')}}\">");
 		$.ajax({
 			type:'POST',
-			url:'{{route("peserta.grocery.getPrice")}}',
+			url:'{{route("peserta.thrift.getPrice")}}',
 			data:{'_token':'<?php echo csrf_token() ?>',
 				'id':id_barang,
 				'qty':qty,

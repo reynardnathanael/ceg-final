@@ -6,7 +6,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
     <link rel="shortcut icon" href="{{asset("mainweb/images/icon/title_icon.ico")}}">
-    <title>CEG 2021 - Final</title>
+    <title>CEG 2022 - Final</title>
 
     <link rel="stylesheet" href="{{asset('mainweb/css/bootstrap.min.css')}}">
     <link rel="stylesheet" href="{{asset('mainweb/css/unicons.css')}}">
@@ -58,7 +58,7 @@ https://www.tooplate.com/view/2115-marvel
 									<a href="{{route('peserta.inventory')}}" class="nav-link"><span data-hover="Inventory" @if($location == 'inventory') style="color: #3ffbbe;" @endif>Inventory</span></a>
 								</li>
 								<li class="nav-item">
-									<a href="{{route('peserta.grocery')}}" class="nav-link"><span data-hover="Grocery" @if($location == 'grocery') style="color: #3ffbbe;" @endif>Grocery</span></a>
+									<a href="{{route('peserta.thrift')}}" class="nav-link"><span data-hover="Thrift" @if($location == 'thrift') style="color: #3ffbbe;" @endif>Thrift</span></a>
 								</li>
 								<li class="nav-item">
 									<a href="{{route('peserta.bazaar')}}" class="nav-link"><span data-hover="Bazaar" @if($location == 'bazaar') style="color: #3ffbbe;" @endif>Bazaar</span></a>
@@ -66,19 +66,22 @@ https://www.tooplate.com/view/2115-marvel
 								<li class="nav-item">
 									<a href="{{route('peserta.bank')}}" class="nav-link"><span data-hover="Bank" @if($location == 'bank') style="color: #3ffbbe;" @endif>Bank</span></a>
 								</li>
-								<li class="nav-item">
+								{{-- <li class="nav-item">
 									<a href="{{route('peserta.rnd')}}" class="nav-link"><span data-hover="R&D" @if($location == 'rnd') style="color: #3ffbbe;" @endif>R&D</span></a>
 								</li>
 								@if (strtolower($currMonth->nama) != 'mei')
 									<li class="nav-item">
 										<a href="{{route('peserta.distributor')}}" class="nav-link"><span data-hover="Distributor" @if($location == 'distributor') style="color: #3ffbbe;" @endif>Distributor</span></a>
 									</li>
-									<li class="nav-item">
-										<a href="{{route('peserta.supervisor')}}" class="nav-link"><span data-hover="Supervisor" @if($location == 'supervisor') style="color: #3ffbbe;" @endif>Supervisor</span></a>
-									</li>
-								@endif
+								@endif --}}
+								<li class="nav-item">
+									<a href="{{route('peserta.supervisor')}}" class="nav-link"><span data-hover="Supervisor" @if($location == 'supervisor') style="color: #3ffbbe;" @endif>Supervisor</span></a>
+								</li>
 								<li class="nav-item">
 									<a href="{{route('peserta.factory')}}" class="nav-link"><span data-hover="Factory" @if($location == 'factory') style="color: #3ffbbe;" @endif>Factory</span></a>
+								</li>
+								<li class="nav-item">
+									<a href="{{route('peserta.flip-card')}}" class="nav-link"><span data-hover="Flip Card" @if($location == 'flip-card') style="color: #3ffbbe;" @endif>Flip Card</span></a>
 								</li>
 							@endif
 						@endif

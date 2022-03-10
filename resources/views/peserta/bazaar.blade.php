@@ -43,9 +43,9 @@
 		<div class="col d-flex justify-content-center">
 			<a class="btn-bazaar" href="{{route('peserta.bazaar', 'beli')}}">Beli</a>
 		</div>
-		{{-- <div class="col d-flex justify-content-center">
-			<a class="btn-bazaar" href="{{route('peserta.bazaar', 'jual')}}">Jual</a>
-		</div> --}}
+		<div class="col d-flex justify-content-center">
+			<a class="btn-bazaar" href="">Jual</a>
+		</div>
 	</div>
 	<div class="row d-flex justify-content-center">
 		<div class="col-12 text-center">
@@ -68,17 +68,18 @@
 					@if (count($history) > 0)
 						@foreach ($history as $item)
 							<tr>
-								<td>{{$loop->iteration}}</td>
-								<td>{{$item->barang->nama}}</td>
-								<td>{{$item->status}}</td>
-								<td>{{$item->jml}} {{$item->barang->keterangan}}</td>
 								@if ($item->status == 'beli')
+									<td>{{$loop->iteration}}</td>
+									<td>{{$item->barang->nama}}</td>
+									<td>{{$item->status}}</td>
+									<td>{{$item->jml}} {{$item->barang->keterangan}}</td>
 									<td style="color: red">- {{number_format($item->harga)}}</td>
-								@else
-									<td style="color: greenyellow">+ {{number_format($item->harga)}}</td>
+									<td>{{$item->bulan->nama}}</td>
+									<td>{{date('H:i:s', strtotime($item->created_at))}}</td>
+								{{-- @else
+									<td style="color: greenyellow">+ {{number_format($item->harga)}}</td> --}}
 								@endif
-								<td>{{$item->bulan->nama}}</td>
-								<td>{{date('H:i:s', strtotime($item->created_at))}}</td>
+								
 							</tr>
 						@endforeach
 					@endif

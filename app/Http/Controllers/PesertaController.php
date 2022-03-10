@@ -10,9 +10,10 @@ use App\HargaJualProduk;
 use App\HistoryBank;
 use App\HistoryDistributor;
 use App\HistoryFactory;
-use App\HistoryGrocery;
+use App\HistoryThrift;
 use App\HistoryBazaar;
 use App\HistorySpvRnd;
+use App\TransaksiThrift;
 use App\Inventoris;
 use App\MinusRnd;
 use App\Setting;
@@ -83,7 +84,7 @@ class PesertaController extends Controller
 			$inventory = Inventoris::where('users_id', Auth::user()->id)->where('tdk_terpakai', '>', 0)->get();
 			return view('peserta.bazaar', compact('location', 'inventory', 'status'));
 		} elseif ($status == null) {
-			$history = HistoryGrocery::where('users_id', Auth::user()->id)->orderBy('created_at', 'desc')->get();
+			$history = HistoryBazaar::where('users_id', Auth::user()->id)->orderBy('created_at', 'desc')->get();
 			return view('peserta.bazaar', compact('location', 'status', 'history'));
 		}
 	}
@@ -116,7 +117,7 @@ class PesertaController extends Controller
 							$new->save();
 						}
 						$barang = Barang::find($value);
-						$history = new HistoryGrocery;
+						$history = new HistoryBazaar;
 						$history->barang_id = $value;
 						$history->users_id = Auth::user()->id;
 						$history->status = 'beli';
@@ -147,7 +148,7 @@ class PesertaController extends Controller
 			// 		}
 			// 		$barang = Barang::find($value);
 			// 		$total += $barang->harga_jual * $request->arr_qty[$key];
-			// 		$history = new HistoryGrocery;
+			// 		$history = new HistoryThrift;
 			// 		$history->barang_id = $value;
 			// 		$history->users_id = Auth::user()->id;
 			// 		$history->status = 'jual';
@@ -175,42 +176,52 @@ class PesertaController extends Controller
 		), 200);
 	}
 
-	public function grocery($status = null)
+	public function thrift($status = null)
 	{
 		$this->authorize('peserta');
 		if ($status != null && ($status != 'beli' && $status != 'jual')) {
 			return redirect()->back();
 		}
-		$location = 'grocery';
+		$location = 'thrift';
 		if ($status == 'beli') {
-			$barang = HistoryBazaar::where('status', 'jual')->orderBy('created_at', 'desc')->get();
-			return view('peserta.grocery', compact('location', 'barang', 'status'));
+			$barang = TransaksiThrift::orderBy('created_at', 'desc')->get();
+			return view('peserta.thrift', compact('location', 'barang', 'status'));
 		} elseif ($status == 'jual') {
 			$inventory = Inventoris::where('users_id', Auth::user()->id)->where('tdk_terpakai', '>', 0)->get();
-			return view('peserta.grocery', compact('location', 'inventory', 'status'));
+			return view('peserta.thrift', compact('location', 'inventory', 'status'));
 		} elseif ($status == null) {
-			$history = HistoryBazaar::where('users_id', Auth::user()->id)->orderBy('created_at', 'desc')->get();
-			return view('peserta.grocery', compact('location', 'status', 'history'));
+			$history = HistoryThrift::where('users_id', Auth::user()->id)->orderBy('created_at', 'desc')->get();
+			return view('peserta.thrift', compact('location', 'status', 'history'));
 		}
 	}
 
-	public function grocery_post(Request $request)
+	public function thrift_post(Request $request)
 	{
 		$this->authorize('peserta');
 		if ($request->status == 'beli') {
 			$total = 0;
 			$total = 0;
 			foreach ($request->arr_id as $key => $value) {
-				if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0) {
+				$data = TransaksiThrift::where('barang_id', $value)->first();
+				if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0 && $request->arr_qty[$key] <= $data->jml) {
 					$barang = Barang::find($value);
-					$total += $barang->harga_beli * $request->arr_qty[$key];
+					$total += ($barang->harga_beli * 0.75) * $request->arr_qty[$key];
 				}
 			}
 			if ($total <= Auth::user()->saldo) {
 				$now = date('H:i:s');
 				$bulan_now = Bulan::where('jam_mulai', '<=', $now)->where('jam_selesai', '>=', $now)->first();
 				foreach ($request->arr_id as $key => $value) {
-					if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0) {
+					$data = TransaksiThrift::where('barang_id', $value)->first();
+					if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0 && $request->arr_qty[$key] <= $data->jml) {
+						if (TransaksiThrift::where('barang_id', $value)->exists()) {
+							$transaksi = TransaksiThrift::where('barang_id', $value)->first();
+							$transaksi->jml -= $request->arr_qty[$key];
+							$transaksi->save();
+						} else {
+							continue;
+						}
+
 						$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $value)->first();
 						if ($old != null) {
 							$old->tdk_terpakai += $request->arr_qty[$key];
@@ -223,14 +234,16 @@ class PesertaController extends Controller
 							$new->save();
 						}
 						$barang = Barang::find($value);
-						$history = new HistoryGrocery;
+						$history = new HistoryThrift;
 						$history->barang_id = $value;
 						$history->users_id = Auth::user()->id;
 						$history->status = 'beli';
 						$history->jml = $request->arr_qty[$key];
-						$history->harga = $barang->harga_beli * $request->arr_qty[$key];
+						$history->harga = ($barang->harga_beli * 0.75) * $request->arr_qty[$key];
 						$history->bulan_id = $bulan_now->id;
 						$history->save();
+					} else {
+						continue;
 					}
 				}
 				$user = User::find(Auth::user()->id);
@@ -241,13 +254,55 @@ class PesertaController extends Controller
 			}
 			return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
 		} else {
+			$total = 0;
+			$now = date('H:i:s');
+			$bulan_now = Bulan::where('jam_mulai', '<=', $now)->where('jam_selesai', '>=', $now)->first();
+			foreach ($request->arr_id as $key => $value) {
+				if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0) {
+					$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $value)->first();
+					if ($old != null && $request->arr_qty[$key] <= $old->tdk_terpakai) {
+						$old->tdk_terpakai -= $request->arr_qty[$key];
+						$old->terpakai += $request->arr_qty[$key];
+						$old->save();
+					} else {
+						continue;
+					}
+					$barang = Barang::find($value);
+					$total += ($barang->harga_beli * 0.5) * $request->arr_qty[$key];
+					$history = new HistoryThrift;
+					$history->barang_id = $value;
+					$history->users_id = Auth::user()->id;
+					$history->status = 'jual';
+					$history->jml = $request->arr_qty[$key];
+					$history->harga = $request->arr_qty[$key] * ($barang->harga_beli * 0.5);
+					$history->bulan_id = $bulan_now->id;
+					$history->save();
+
+					if (TransaksiThrift::where('barang_id', $value)->exists()) {
+						$transaksi = TransaksiThrift::where('barang_id', $value)->first();
+						$transaksi->jml += $request->arr_qty[$key];
+						$transaksi->save();
+					} else {
+						$transaksi = new TransaksiThrift;
+						$transaksi->barang_id = $value;
+						$transaksi->jml = $request->arr_qty[$key];
+						$transaksi->harga = ($barang->harga_beli * 0.75);
+						$transaksi->save();
+					}
+				}
+			}
+
+			$user = User::find(Auth::user()->id);
+			$user->saldo += $total;
+			$user->save();
+
 			return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dijual ! Cek Inventori sekarang');
 		}
 	}
-	public function grocery_getPrice(Request $request)
+	public function thrift_getPrice(Request $request)
 	{
 		$barang = Barang::find($request->id);
-		$temp_price = ($barang->harga_beli*0.5) * (int)$request->qty;
+		$temp_price = ($barang->harga_beli * 0.75) * (int)$request->qty;
 		$price = number_format($temp_price);
 		return response()->json(array(
 			'msg' => $price,
@@ -260,6 +315,10 @@ class PesertaController extends Controller
 		$location = 'bank';
 		$history = HistoryBank::where('users_id', Auth::user()->id)->orderBy('transaksi_ke', 'asc')->get();
 		$pinjaman = HistoryBank::where('users_id', Auth::user()->id)->orderBy('transaksi_ke', 'asc')->groupBy('transaksi_ke')->select('transaksi_ke')->get();
+		$bukti_bayar = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', 1)->where('status', 'bayar')->sum('harga');
+		$pinjaman_terakhir = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', 1)->where('status', 'pinjam')->first();
+		$pinjaman_terakhir = $pinjaman_terakhir->harga;
+		$hutang = $pinjaman_terakhir - $bukti_bayar;
 		$arr_hutang = array();
 		for ($i = 1; $i <= 3; $i++) {
 			$hist_pinjam = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', $i)->where('status', 'pinjam')->sum('harga');
@@ -267,7 +326,8 @@ class PesertaController extends Controller
 			$arr_hutang[$i] = $hist_pinjam - $hist_bayar;
 		}
 		$setting = Setting::where('nama', 'like', 'bank_max%')->orderBy('nama')->get();
-		return view('peserta.bank', compact('location', 'history', 'pinjaman', 'setting', 'arr_hutang'));
+
+		return view('peserta.bank', compact('location', 'history', 'pinjaman', 'setting', 'arr_hutang', 'hutang'));
 	}
 
 	public function bank_post(Request $request)
@@ -501,13 +561,14 @@ class PesertaController extends Controller
 	{
 		$this->authorize('peserta');
 		$now = date('H:i:s');
+		$setting_link = Setting::where('nama', 'link_supervisor')->first();
 		$bulan_now = Bulan::where('jam_mulai', '<=', $now)->where('jam_selesai', '>=', $now)->first();
 		if (strtolower($bulan_now->nama) == 'mei') {
 			return redirect(route('peserta.home'));
 		}
 		$location = 'supervisor';
 		$history = HistorySpvRnd::where('users_id', Auth::user()->id)->where('status', 'spv')->get();
-		return view('peserta.supervisor', compact('location', 'history'));
+		return view('peserta.supervisor', compact('location', 'history', 'setting_link'));
 	}
 
 	public function factory()
@@ -524,5 +585,30 @@ class PesertaController extends Controller
 			$arr_history[$i]['hasil'] = $hasil;
 		}
 		return view('peserta.factory', compact('location', 'arr_history'));
+	}
+
+	public function flip()
+	{
+		$this->authorize('peserta');
+		$location = 'flip-card';
+		$barang = Barang::where('jenis', '<>', 'produk')->get();
+		return view('peserta.flip-card', compact('location', 'barang'));
+	}
+
+	public function flip_post($var)
+	{
+		$this->authorize('peserta');
+		$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $var)->first();
+		if ($old != null) {
+			$old->tdk_terpakai += 1;
+			$old->save();
+		} else {
+			$new = new Inventoris;
+			$new->users_id = Auth::user()->id;
+			$new->barang_id = $var;
+			$new->tdk_terpakai = 1;
+			$new->save();
+		}
+		return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
 	}
 }

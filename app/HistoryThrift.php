@@ -4,15 +4,17 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-class HistoryGrocery extends Model
+class HistoryThrift extends Model
 {
-	protected $table = 'history_grocery';
-	
-	public function barang(){
+	protected $table = 'history_thrift';
+
+	public function barang()
+	{
 		return $this->belongsTo('App\Barang', 'barang_id', 'id');
 	}
 
-	public function bulan(){
+	public function bulan()
+	{
 		return $this->belongsTo('App\Bulan', 'bulan_id', 'id');
 	}
 }

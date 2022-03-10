@@ -10,7 +10,7 @@ use App\HargaJualProduk;
 use App\HistoryBank;
 use App\HistoryDistributor;
 use App\HistoryFactory;
-use App\HistoryGrocery;
+use App\HistoryThrift;
 use App\HistorySpvRnd;
 use App\HistorySaldo;
 use App\Inventoris;
@@ -166,7 +166,7 @@ class AdminController extends Controller
 
 	public function view_history_grocery(Request $request){
 		$this->authorize('admin');
-		$data = HistoryGrocery::where('users_id', $request->id_tim)->orderBy('created_at', 'desc')->get();
+		$data = HistoryThrift::where('users_id', $request->id_tim)->orderBy('created_at', 'desc')->get();
 		$tim = User::find($request->id_tim);
 		return response()->json(array(
             'msg'=>view('admin.peserta.modal.history_grocery',compact('data', 'tim'))->render()

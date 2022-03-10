@@ -211,7 +211,7 @@
 												<td>{{$item->tipe}}</td>
 												<td>
 													<a href="#modalView" data-toggle="modal" onclick="viewSetting({{$item->id}})" class="btn badge btn-success">View / Edit</a>
-												</td>
+												</td>w1
 											</tr>
 										@endforeach
 									@else

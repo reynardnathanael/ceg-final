@@ -76,7 +76,18 @@
 						<label for="">Harga Spesial SPV</label>
 					</div>
 					<div class="col">
-						<input type="number" class="form-control" required name="value" value="{{$data->value}}">
+						<input type="text" class="form-control" required name="value" value="{{$data->value}}">
+					</div>
+				</div>
+			</div>
+			@elseif($data->nama == 'link_supervisor')
+			<div class="modal-body">
+				<div class="row">
+					<div class="col-2 d-flex justify-content-end align-items-center">
+						<label for="">Link Zoom Supervisor</label>
+					</div>
+					<div class="col">
+						<input type="text" class="form-control" required name="value" value="{{$data->value}}">
 					</div>
 				</div>
 			</div>

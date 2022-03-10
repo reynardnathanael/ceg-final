@@ -36,8 +36,8 @@
 				<h4>Daftar Alat</h4>
 			</div>
 			<div class="col d-flex justify-content-end">
-				<a href="{{route('peserta.grocery', 'beli')}}" class="btn btn-sm btn-success">Beli</a>&nbsp;&nbsp;
-				<a href="{{route('peserta.grocery', 'jual')}}" class="btn btn-sm btn-info">Jual</a>
+				<a href="{{route('peserta.thrift', 'beli')}}" class="btn btn-sm btn-success">Beli</a>&nbsp;&nbsp;
+				<a href="{{route('peserta.thrift', 'jual')}}" class="btn btn-sm btn-info">Jual</a>
 			</div>
 		</div>
 		<table class="table table-sm" id="myTable1">
@@ -69,8 +69,8 @@
 				<h4>Daftar Bahan</h4>
 			</div>
 			<div class="col d-flex justify-content-end">
-				<a href="{{route('peserta.grocery', 'beli')}}" class="btn btn-sm btn-success">Beli</a>&nbsp;&nbsp;
-				<a href="{{route('peserta.grocery', 'jual')}}" class="btn btn-sm btn-info">Jual</a>
+				<a href="{{route('peserta.thrift', 'beli')}}" class="btn btn-sm btn-success">Beli</a>&nbsp;&nbsp;
+				<a href="{{route('peserta.thrift', 'jual')}}" class="btn btn-sm btn-info">Jual</a>
 			</div>
 		</div>
 		<table class="table table-sm" id="myTable2">
