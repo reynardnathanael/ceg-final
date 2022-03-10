@@ -107,7 +107,7 @@
 							<label for="">Harga Jual</label>
 						</div>
 						<div class="col">
-							<input type="number" class="form-control" required name="hargaJual">
+							<input type="number" class="form-control"  name="hargaJual">
 						</div>
 					</div>
 					<div class="row mb-3">
@@ -115,7 +115,7 @@
 							<label for="">Keterangan</label>
 						</div>
 						<div class="col">
-							<input type="text" class="form-control" required name="keterangan">
+							<input type="text" class="form-control"  name="keterangan">
 						</div>
 					</div>
 					<div class="row mb-3">
@@ -123,7 +123,7 @@
 							<label for="">Pengali Waktu</label>
 						</div>
 						<div class="col">
-							<input type="number" class="form-control" required name="pengali">
+							<input type="number" class="form-control"  name="pengali">
 						</div>
 					</div>
 					<div class="row mb-3">
@@ -131,7 +131,7 @@
 							<label for="">Pembagi Waktu</label>
 						</div>
 						<div class="col">
-							<input type="number" class="form-control" required name="pembagi">
+							<input type="number" class="form-control"  name="pembagi">
 						</div>
 					</div>
 				</div>

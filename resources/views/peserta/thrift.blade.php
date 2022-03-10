@@ -105,7 +105,7 @@
 					<tbody>
 						@if (count($barang) > 0)
 							@foreach ($barang as $item)
-								@if ($item->barang->jenis == 'alat')
+								@if ($item->barang->jenis == 'alat' && $item->jml > 0)
 									<tr>
 										<td>{{$item->barang->nama}}</td>
 										<td>{{$item->jml}}</td>
@@ -136,7 +136,7 @@
 					<tbody>
 						@if (count($barang) > 0)
 							@foreach ($barang as $item)
-								@if ($item->barang->jenis == 'bahan' && $item->barang()->nama != "Karagenan")
+								@if ($item->barang->jenis == 'bahan' && $item->barang()->nama != "Karagenan" && $item->jml > 0)
 									<tr>
 										<td>{{$item->barang->nama}}</td>
 										<td>{{$item->jml}}</td>
