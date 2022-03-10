@@ -11,15 +11,15 @@
                     <table class="table table-sm">
                         <thead>
                             @if (strtolower($bulan_now->nama) != 'mei')
-                                <tr>
+                                {{-- <tr>
                                     <th class="text-center" colspan="4">
                                         <h5>
                                             <u>Biaya Supervisor</u> : <font class="text-white">
                                                 {{ number_format($bulan_now->harga_spv) }} / pertanyaan</font>
                                         </h5>
                                     </th>
-                                </tr>
-                                <tr>
+                                </tr> --}}
+                                {{-- <tr>
                                     <th class="text-center" colspan="4">
                                         <h5><u>Harga Jual Produk</u></h5>
                                         <h5>
@@ -30,25 +30,25 @@
                                             @endforeach
                                         </h5>
                                     </th>
-                                </tr>
-                            @else
-                                <tr>
+                                </tr> --}}
+                            {{-- @else --}}
+                                {{-- <tr>
                                     <td class="text-center" colspan="4">
                                         <h4 class="text-white">Setelah lama menunggu, para pembajak laut mulai tidak
                                             sabar untuk mendapatkan uang tersebut. Mereka pun mulai merusak pos-pos yang
                                             melayani Voyagers, sehingga pos Distributor dan pos Supervisor tidak dapat
                                             beroperasi selama satu bulan.</h4>
                                     </td>
-                                </tr>
+                                </tr> --}}
                             @endif
                             <tr>
                                 <th class="text-center" colspan="4">
-                                    <h4>Jadwal Pergantian Bulan</h4>
+                                    <h4>Jadwal Pergantian Season</h4>
                                 </th>
                             </tr>
                             <tr class="text-center">
                                 <th>No.</th>
-                                <th>Nama Bulan</th>
+                                <th>Nama Season</th>
                                 <th>Jam Mulai</th>
                                 <th>Jam Selesai</th>
                             </tr>
@@ -72,7 +72,7 @@
             <div class="col-12 my-5 text-center">
                 <h4>Modul Final : <br><a target="_blank" href="{{ $modul->value }}">{{ $modul->value }}</a></h4>
                 <br>
-                <h4>Link Google Drive Pengumpulan File :<br><a target="_blank"
+                <h4>Link Google Drive Pengumpulan Flowsheet :<br><a rel="noopener" target="_blank"
                         href="{{ Auth::user()->gdrive }}">{{ Auth::user()->gdrive }}</a></h4>
                 <br>
                 {{-- <h4>Link Stencils :<br><a target="_blank" href="{{$stencil->value}}">{{$stencil->value}}</a></h4> --}}

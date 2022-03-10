@@ -11,6 +11,8 @@
 	@include('admin.dashboard.supervisor')
 @elseif(Auth::user()->role == "factory")
 	@include('admin.dashboard.factory')
+@elseif(Auth::user()->role == "gathertown")
+	@include('admin.dashboard.gathertown')
 @endif
 @endsection
 
