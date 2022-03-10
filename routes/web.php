@@ -16,7 +16,7 @@ use App\Setting;
 |
 */
 
-Route::middleware(['auth'])->group(function(){
+Route::middleware(['auth'])->group(function () {
 	Route::get('/', function () {
 		if (Auth::user()->role != "peserta") {
 			return redirect(route('admin.dashboard'));
@@ -92,11 +92,15 @@ Route::middleware(['auth'])->group(function(){
 				Route::post('/grocery/jualbeli/submit', 'PesertaController@grocery_post')->name('grocery.post');
 				Route::post('/grocery/getPrice', 'PesertaController@grocery_getPrice')->name('grocery.getPrice');
 
+				Route::get('/bazaar/{status?}', 'PesertaController@bazaar')->name('bazaar');
+				Route::post('/bazaar/jualbeli/submit', 'PesertaController@bazaar_post')->name('bazaar.post');
+				Route::post('/bazaar/getPrice', 'PesertaController@bazaar_getPrice')->name('bazaar.getPrice');
+
 				Route::get('/bank', 'PesertaController@bank')->name('bank');
 				Route::post('/bank/post', 'PesertaController@bank_post')->name('bank.post');
 
 				Route::get('/rnd', 'PesertaController@rnd')->name('rnd');
-				
+
 				Route::get('/distributor', 'PesertaController@distributor')->name('distributor');
 				Route::post('/distributor/post', 'PesertaController@distributor_post')->name('distributor.post');
 
@@ -104,60 +108,68 @@ Route::middleware(['auth'])->group(function(){
 
 				Route::get('/factory', 'PesertaController@factory')->name('factory');
 			} else {
-				Route::get('/inventory', function(){
+				Route::get('/inventory', function () {
 					return redirect(route('peserta.home'));
 				})->name('inventory');
-	
-				Route::get('/grocery/{status?}', function(){
+
+				Route::get('/grocery/{status?}', function () {
 					return redirect(route('peserta.home'));
 				})->name('grocery');
-	
-				Route::get('/bank', function(){
+
+				Route::get('/bazaar/{status?}', function () {
+					return redirect(route('peserta.home'));
+				})->name('bazaar');
+
+				Route::get('/bank', function () {
 					return redirect(route('peserta.home'));
 				})->name('bank');
-	
-				Route::get('/rnd', function(){
+
+				Route::get('/rnd', function () {
 					return redirect(route('peserta.home'));
 				})->name('rnd');
-				
-				Route::get('/distributor', function(){
+
+				Route::get('/distributor', function () {
 					return redirect(route('peserta.home'));
 				})->name('distributor');
-	
-				Route::get('/supervisor', function(){
+
+				Route::get('/supervisor', function () {
 					return redirect(route('peserta.home'));
 				})->name('supervisor');
-	
-				Route::get('/factory', function(){
+
+				Route::get('/factory', function () {
 					return redirect(route('peserta.home'));
 				})->name('factory');
 			}
 		} else {
-		    Route::get('/inventory', function(){
+			Route::get('/inventory', function () {
 				return redirect(route('peserta.home'));
 			})->name('inventory');
 
-			Route::get('/grocery/{status?}', function(){
+			Route::get('/grocery/{status?}', function () {
 				return redirect(route('peserta.home'));
 			})->name('grocery');
 
-			Route::get('/bank', function(){
+			Route::get('/bazaar/{status?}', function () {
+				return redirect(route('peserta.home'));
+			})->name('bazaar');
+
+			Route::get('/bank', function () {
 				return redirect(route('peserta.home'));
 			})->name('bank');
 
-			Route::get('/rnd', function(){
+			Route::get('/rnd', function () {
 				return redirect(route('peserta.home'));
 			})->name('rnd');
-			
-			Route::get('/distributor', function(){
+
+			Route::get('/distributor', function () {
 				return redirect(route('peserta.home'));
 			})->name('distributor');
 
-			Route::get('/supervisor', function(){
+			Route::get('/supervisor', function () {
 				return redirect(route('peserta.home'));
 			})->name('supervisor');
 
-			Route::get('/factory', function(){
+			Route::get('/factory', function () {
 				return redirect(route('peserta.home'));
 			})->name('factory');
 		}

@@ -43,9 +43,9 @@
 		<div class="col d-flex justify-content-center">
 			<a class="btn-grocery" href="{{route('peserta.grocery', 'beli')}}">Beli</a>
 		</div>
-		<div class="col d-flex justify-content-center">
+		{{-- <div class="col d-flex justify-content-center">
 			<a class="btn-grocery" href="{{route('peserta.grocery', 'jual')}}">Jual</a>
-		</div>
+		</div> --}}
 	</div>
 	<div class="row d-flex justify-content-center">
 		<div class="col-12 text-center">

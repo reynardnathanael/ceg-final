@@ -61,6 +61,9 @@ https://www.tooplate.com/view/2115-marvel
 									<a href="{{route('peserta.grocery')}}" class="nav-link"><span data-hover="Grocery" @if($location == 'grocery') style="color: #3ffbbe;" @endif>Grocery</span></a>
 								</li>
 								<li class="nav-item">
+									<a href="{{route('peserta.bazaar')}}" class="nav-link"><span data-hover="Bazaar" @if($location == 'bazaar') style="color: #3ffbbe;" @endif>Bazaar</span></a>
+								</li>
+								<li class="nav-item">
 									<a href="{{route('peserta.bank')}}" class="nav-link"><span data-hover="Bank" @if($location == 'bank') style="color: #3ffbbe;" @endif>Bank</span></a>
 								</li>
 								<li class="nav-item">
@@ -100,6 +103,8 @@ https://www.tooplate.com/view/2115-marvel
             @endguest
         </div>
 	</nav>
+	<br>
+	<br>
 	<div class="container mt-5">
 		@guest
 			@yield('content')
