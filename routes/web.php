@@ -91,9 +91,12 @@ Route::middleware(['auth'])->group(function(){
 				Route::get('/grocery/{status?}', 'PesertaController@grocery')->name('grocery');
 				Route::post('/grocery/jualbeli/submit', 'PesertaController@grocery_post')->name('grocery.post');
 				Route::post('/grocery/getPrice', 'PesertaController@grocery_getPrice')->name('grocery.getPrice');
-				Route::get('/flip-card', 'PesertaController@flip')->name('flip-card');
-				Route::post('/flip-card/submit', 'PesertaController@flip_post')->name('flip-card.post');
-
+				Route::group(['middleware' => 'prevent-back-history'],function(){
+					Auth::routes();
+					Route::get('/flip-card', 'PesertaController@flip')->name('flip-card');
+					Route::post('/flip-card/submit/{var?}', 'PesertaController@flip_post')->name('flip-card.post');
+				});
+				
 				Route::get('/bank', 'PesertaController@bank')->name('bank');
 				Route::post('/bank/post', 'PesertaController@bank_post')->name('bank.post');
 
