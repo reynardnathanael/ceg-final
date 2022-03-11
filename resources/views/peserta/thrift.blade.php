@@ -60,8 +60,8 @@
 						<th>Status</th>
 						<th>Jumlah</th>
 						<th>Subtotal</th>
-						<th>Bulan</th>
-						<th>Pukul</th>
+						{{-- <th>Bulan</th>
+						<th>Pukul</th> --}}
 					</tr>
 				</thead>
 				<tbody>
@@ -77,8 +77,8 @@
 								@else
 									<td style="color: greenyellow">+ {{number_format($item->harga)}}</td>
 								@endif
-								<td>{{$item->bulan->nama}}</td>
-								<td>{{date('H:i:s', strtotime($item->created_at))}}</td>
+								{{-- <td>{{$item->bulan->nama}}</td>
+								<td>{{date('H:i:s', strtotime($item->created_at))}}</td> --}}
 							</tr>
 						@endforeach
 					@endif
