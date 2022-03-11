@@ -25,6 +25,20 @@
             </button>
         </div>
     </div>
+    @elseif(session('failed'))
+    <div class="col-12">
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            Beberapa bahan masih kurang, antara lain :
+            <ul class="list-group list-group-flush">
+                @foreach (session()->get('failed') as $nama_barang => $jumlah)
+                <li class="list-group-item">{{ $nama_barang }} kurang {{ $jumlah }}</li>
+                @endforeach
+            </ul>
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    </div>
     @endif
 
     <div class="">
