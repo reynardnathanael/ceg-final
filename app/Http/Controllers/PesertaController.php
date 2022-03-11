@@ -201,17 +201,18 @@ class PesertaController extends Controller
 	{
 		$this->authorize('peserta');
 		$total = 0;
-		foreach ($request->arr_id as $key => $value) {
-			$data = TransaksiThrift::where('barang_id', $value)->first();
-			if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0 && $request->arr_qty[$key] <= $data->jml) {
-				$barang = Barang::find($value);
-				$total += ($barang->harga_beli * 0.75) * $request->arr_qty[$key];
-			} else {
-				return redirect()->back()->with('error', 'Transaksi gagal');
-			}
-		}
+
 		if ($request->status == 'beli') {
 			$total = 0;
+			foreach ($request->arr_id as $key => $value) {
+				$data = TransaksiThrift::where('barang_id', $value)->first();
+				if ($request->arr_qty[$key] <= $data->jml) {
+					$barang = Barang::find($value);
+					$total += ($barang->harga_beli * 0.75) * $request->arr_qty[$key];
+				} else {
+					return redirect()->back()->with('error', 'Transaksi gagal');
+				}
+			}
 			if ($total <= Auth::user()->saldo) {
 				$now = date('H:i:s');
 				$bulan_now = Bulan::where('jam_mulai', '<=', $now)->where('jam_selesai', '>=', $now)->first();
@@ -261,6 +262,15 @@ class PesertaController extends Controller
 			$total = 0;
 			$now = date('H:i:s');
 			$bulan_now = Bulan::where('jam_mulai', '<=', $now)->where('jam_selesai', '>=', $now)->first();
+			foreach ($request->arr_id as $key => $value) {
+				$data = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $value)->first();
+				if ($request->arr_qty[$key] <= $data->tdk_terpakai) {
+					$barang = Barang::find($value);
+					$total += ($barang->harga_beli * 0.75) * $request->arr_qty[$key];
+				} else {
+					return redirect()->back()->with('error', 'Transaksi gagal');
+				}
+			}
 			foreach ($request->arr_id as $key => $value) {
 				if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0) {
 					$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $value)->first();
