@@ -115,6 +115,7 @@ Route::middleware(['auth'])->group(function () {
 				Route::get('/supervisor', 'PesertaController@supervisor')->name('supervisor');
 
 				Route::get('/factory', 'PesertaController@factory')->name('factory');
+				Route::post('/factory/make-product','PesertaController@make_product')->name('factory.make-product');
 			} else {
 				Route::get('/inventory', function () {
 					return redirect(route('peserta.home'));
