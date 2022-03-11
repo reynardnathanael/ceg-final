@@ -547,6 +547,26 @@ class AdminController extends Controller
 		return redirect()->back()->with('success', 'Bahan '.$alat->nama.' berhasil ditambahkan !');
 	}
 
+	public function update_gathertown_flipcard(Request $request){
+		$this->authorize('admin');
+	
+		$kesempatan = Inventoris::where('users_id', $request->tim)->where('barang_id', 31)->first();
+		if ($kesempatan != null) {
+			$kesempatan->tdk_terpakai += 1;
+			$kesempatan->save();
+		} else {
+			$new = new Inventoris;
+			$new->users_id = $request->tim;
+			$new->barang_id = 31;
+			$new->tdk_terpakai = 1;
+			$new->terpakai = 0;
+			$new->save();
+		}
+		
+		$kesempatan = Inventoris::where('users_id', $request->tim)->where('barang_id', 31)->first();
+		return redirect()->back()->with('success', 'Kesempatan flipcard berhasil ditambahkan !');
+	}
+
 	public function get_factory_primer(Request $request){
 		$this->authorize('admin');
 		$data = Resep::where('produk_id', $request->id_produk)->where('status', 'primer')->first();
