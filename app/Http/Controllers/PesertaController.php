@@ -125,8 +125,6 @@ class PesertaController extends Controller
 						$history->harga = $barang->harga_beli * $request->arr_qty[$key];
 						$history->bulan_id = $bulan_now->id;
 						$history->save();
-					}else{
-						return redirect()->back()->with('error', 'Gagal beli');
 					}
 				}
 				$user = User::find(Auth::user()->id);
