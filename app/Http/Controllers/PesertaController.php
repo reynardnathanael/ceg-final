@@ -156,6 +156,8 @@ class PesertaController extends Controller
 					$history->harga = $request->arr_qty[$key] * $barang->harga_jual;
 					$history->bulan_id = $bulan_now->id;
 					$history->save();
+				} else {
+					return redirect()->back()->with('error', 'Gagal jual produk');
 				}
 			}
 			$user = User::find(Auth::user()->id);
@@ -198,16 +200,18 @@ class PesertaController extends Controller
 	public function thrift_post(Request $request)
 	{
 		$this->authorize('peserta');
+		$total = 0;
+		foreach ($request->arr_id as $key => $value) {
+			$data = TransaksiThrift::where('barang_id', $value)->first();
+			if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0 && $request->arr_qty[$key] <= $data->jml) {
+				$barang = Barang::find($value);
+				$total += ($barang->harga_beli * 0.75) * $request->arr_qty[$key];
+			} else {
+				return redirect()->back()->with('error', 'Transaksi gagal');
+			}
+		}
 		if ($request->status == 'beli') {
 			$total = 0;
-			$total = 0;
-			foreach ($request->arr_id as $key => $value) {
-				$data = TransaksiThrift::where('barang_id', $value)->first();
-				if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0 && $request->arr_qty[$key] <= $data->jml) {
-					$barang = Barang::find($value);
-					$total += ($barang->harga_beli * 0.75) * $request->arr_qty[$key];
-				}
-			}
 			if ($total <= Auth::user()->saldo) {
 				$now = date('H:i:s');
 				$bulan_now = Bulan::where('jam_mulai', '<=', $now)->where('jam_selesai', '>=', $now)->first();
@@ -587,77 +591,70 @@ class PesertaController extends Controller
 		return view('peserta.factory', compact('location', 'arr_history'));
 	}
 
-	public function make_product(Request $request){
+	public function make_product(Request $request)
+	{
 		$this->authorize('peserta');
 		$now = date('H:i:s');
 
 		$jmlAsamLaktat = $request->jmlAsamLaktat;
-		if($jmlAsamLaktat<=0){
+		if ($jmlAsamLaktat <= 0) {
 			return redirect()->back()->with('error', "Jumlah Asam Laktat tidak boleh 0 atau kurang");
-		}
-		else if(!is_numeric($jmlAsamLaktat)){
+		} else if (!is_numeric($jmlAsamLaktat)) {
 			return redirect()->back()->with('error', "Jumlah Asam Laktat harus bernilai angka");
 		}
 		$jmlmetanol = $jmlAsamLaktat;
 		$jmltoluene = $jmlAsamLaktat;
-        $jmltin = round($jmlAsamLaktat * 0.1, 1);
-        $jmlzinc = round($jmlAsamLaktat * 0.1, 1);
-        $total = round(($jmlAsamLaktat + $jmlmetanol + $jmltoluene + $jmltin + $jmlzinc) * 0.7, 2);
+		$jmltin = round($jmlAsamLaktat * 0.1, 1);
+		$jmlzinc = round($jmlAsamLaktat * 0.1, 1);
+		$total = round(($jmlAsamLaktat + $jmlmetanol + $jmltoluene + $jmltin + $jmlzinc) * 0.7, 2);
 		$inventory = Inventoris::where('users_id', Auth::user()->id)->get();
 		$item = new Inventoris();
 		$apakahSesuai = true;
-		
+
 		$requirement_alat = [
 			'Evaporator' => 1,
-			'Heat Exchanger' =>5,
-			'Reaktor prepolymer' =>1,
-			'Reaktor Lactide' =>1,
-			'Reaktor Polimer' =>1,
-			'Kolom Distilasi' =>2,
-			'Alat Penyimpanan' =>5,
-			'Alat pemompa' =>8,
-			'Alat penyaring' =>1,
+			'Heat Exchanger' => 5,
+			'Reaktor prepolymer' => 1,
+			'Reaktor Lactide' => 1,
+			'Reaktor Polimer' => 1,
+			'Kolom Distilasi' => 2,
+			'Alat Penyimpanan' => 5,
+			'Alat pemompa' => 8,
+			'Alat penyaring' => 1,
 			'Larutan Asam Laktat' => $jmlAsamLaktat,
 			'Metanol' => $jmlmetanol,
-			'Toluene' => $jmltoluene,
+			'Toluen' => $jmltoluene,
 			'Tin Octonoate' => $jmltin,
 			'Zinc Diiminate' => $jmlzinc,
 		];
 		$arr_inven = [];
 		$arr_larutan = [];
-		foreach($inventory as $item) {
+		foreach ($inventory as $item) {
 			$arr_inven[$item->barang->nama] = $item->tdk_terpakai;
 			if ($item->barang->nama == 'Larutan Asam Laktat') {
 				$arr_larutan[] = $item;
-			}
-			elseif($item->barang->nama == 'Metanol'){
+			} elseif ($item->barang->nama == 'Metanol') {
 				$arr_larutan[] = $item;
-			}
-			elseif($item->barang->nama == 'Toluene'){
+			} elseif ($item->barang->nama == 'Toluen') {
 				$arr_larutan[] = $item;
-			}
-			elseif($item->barang->nama == 'Tin Octonoate'){
+			} elseif ($item->barang->nama == 'Tin Octonoate') {
 				$arr_larutan[] = $item;
-			}
-			elseif($item->barang->nama == 'Zinc Diiminate'){
+			} elseif ($item->barang->nama == 'Zinc Diiminate') {
 				$arr_larutan[] = $item;
 			}
 		}
 
-		$arr_kekurangan =[];
-		
+		$arr_kekurangan = [];
+
 		foreach ($requirement_alat as $key => $value) {
 			if (array_key_exists($key, $arr_inven)) {
 				if ($arr_inven[$key] >= $value) {
-
-				}
-				else{
+				} else {
 					$kurang_brp = $value - $arr_inven[$key];
 					$arr_kekurangan[$key] = $kurang_brp;
 					$apakahSesuai = false;
 				}
-			}
-			else{
+			} else {
 				$arr_kekurangan[$key] = $value;
 				$apakahSesuai = false;
 			}
@@ -672,22 +669,16 @@ class PesertaController extends Controller
 				if ($larutan->barang->nama == 'Larutan Asam Laktat') {
 					$tdkterpakai -= $jmlAsamLaktat;
 					$terpakai += $jmlAsamLaktat;
-				}
-				elseif($larutan->barang->nama == 'Metanol'){
+				} elseif ($larutan->barang->nama == 'Metanol') {
 					$tdkterpakai -= $jmlmetanol;
 					$terpakai += $jmlmetanol;
-					
-				}
-				elseif($larutan->barang->nama == 'Toluene'){
+				} elseif ($larutan->barang->nama == 'Toluen') {
 					$tdkterpakai -= $jmltoluene;
 					$terpakai += $jmltoluene;
-					
-				}
-				elseif($larutan->barang->nama == 'Tin Octonoate'){
+				} elseif ($larutan->barang->nama == 'Tin Octonoate') {
 					$tdkterpakai -= $jmltin;
 					$terpakai += $jmltin;
-				}
-				elseif($larutan->barang->nama == 'Zinc Diiminate'){
+				} elseif ($larutan->barang->nama == 'Zinc Diiminate') {
 					$tdkterpakai -= $jmlzinc;
 					$terpakai += $jmlzinc;
 				}
@@ -697,18 +688,17 @@ class PesertaController extends Controller
 				$larutan->save();
 			}
 
-			$pla = Barang::where('nama','PLA')->where('jenis','produk')->first();
+			$pla = Barang::where('nama', 'PLA')->where('jenis', 'produk')->first();
 			$idproduk = $pla->id;
 
-			$checkPla = Inventoris::where('users_id',Auth::user()->id,)->where('barang_id',$idproduk)->first();
-			if($checkPla == null) {
+			$checkPla = Inventoris::where('users_id', Auth::user()->id,)->where('barang_id', $idproduk)->first();
+			if ($checkPla == null) {
 				$newInven = new Inventoris();
 				$newInven->users_id = Auth::user()->id;
 				$newInven->barang_id = $idproduk;
 				$newInven->tdk_terpakai = $total;
 				$newInven->save();
-			}
-			else{
+			} else {
 				$plaTdkTerpakai = $checkPla->tdk_terpakai;
 				$plaTdkTerpakai += $total;
 				$checkPla->tdk_terpakai = $plaTdkTerpakai;
@@ -716,8 +706,7 @@ class PesertaController extends Controller
 			}
 
 			return redirect()->back()->with('success', "$total Kg PLA sudah terbuat");
-		}
-		else{
+		} else {
 			// dump($arr_inven);
 			// dd($arr_kekurangan);
 			return redirect()->back()->with('failed', $arr_kekurangan);
