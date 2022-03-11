@@ -73,9 +73,9 @@
 								<td>{{$item->status}}</td>
 								<td>{{$item->jml}} {{$item->barang->keterangan}}</td>
 								@if ($item->status == 'beli')
-									<td style="color: red">- {{number_format($item->harga)}}</td>
+									<td style="color: red">- {{$item->harga}}</td>
 								@else
-									<td style="color: greenyellow">+ {{number_format($item->harga)}}</td>
+									<td style="color: greenyellow">+ {{$item->harga}}</td>
 								@endif
 								{{-- <td>{{$item->bulan->nama}}</td>
 								<td>{{date('H:i:s', strtotime($item->created_at))}}</td> --}}
@@ -109,7 +109,7 @@
 									<tr>
 										<td>{{$item->barang->nama}}</td>
 										<td>{{$item->jml}}</td>
-										<td>{{number_format($item->barang->harga_beli*0.75)}} / {{$item->barang->keterangan}}</td>
+										<td>{{$item->barang->harga_beli*0.75}} / {{$item->barang->keterangan}}</td>
 										<td>
 											<input type="hidden" name="arr_id[]" value="{{$item->barang->id}}">
 											<input type="number" class="form-control input_qty" id_barang="{{$item->barang->id}}" name="arr_qty[]" min="1" max={{$item->jml}}>

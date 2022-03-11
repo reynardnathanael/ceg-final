@@ -36,7 +36,6 @@
 				<h4>Daftar Alat</h4>
 			</div>
 			<div class="col d-flex justify-content-end">
-				<a href="{{route('peserta.thrift', 'beli')}}" class="btn btn-sm btn-success">Beli</a>&nbsp;&nbsp;
 				<a href="{{route('peserta.thrift', 'jual')}}" class="btn btn-sm btn-info">Jual</a>
 			</div>
 		</div>
@@ -69,7 +68,6 @@
 				<h4>Daftar Bahan</h4>
 			</div>
 			<div class="col d-flex justify-content-end">
-				<a href="{{route('peserta.thrift', 'beli')}}" class="btn btn-sm btn-success">Beli</a>&nbsp;&nbsp;
 				<a href="{{route('peserta.thrift', 'jual')}}" class="btn btn-sm btn-info">Jual</a>
 			</div>
 		</div>
@@ -102,28 +100,27 @@
 				<h4>Daftar Produk</h4>
 			</div>
 			<div class="col d-flex justify-content-end">
-				<a href="{{route('peserta.factory')}}" class="btn btn-sm btn-success">Produksi</a>&nbsp;&nbsp;
-				<a href="{{route('peserta.distributor')}}" class="btn btn-sm btn-info">Jual</a>
+				<a href="{{route('peserta.bazaar', 'jual')}}" class="btn btn-sm btn-info">Jual</a>
 			</div>
 		</div>
-		<table class="table table-sm" id="myTable3">
+		<table class="table table-sm" id="myTable2">
 			<thead>
 				<tr class="text-center">
 					<th>Nama</th>
 					<th>Stok</th>
-					<th>Pending</th>
 					<th>Terjual / Terpakai</th>
 				</tr>
 			</thead>
 			<tbody>
-				@if (count($arr_produk) > 0)
-					@foreach ($arr_produk as $item)
-						<tr>
-							<td>{{$item['nama']}}</td>
-							<td class="text-center">{{round($item['stok'], 2)}} {{$item['satuan']}}</td>
-							<td class="text-center">{{round($item['pending'], 2)}} {{$item['satuan']}}</td>
-							<td class="text-center">{{round($item['terjual'], 2)}} {{$item['satuan']}}</td>
-						</tr>
+				@if (count($barang) > 0)
+					@foreach ($barang as $item)
+						@if ($item->barang->jenis == 'produk' && $item->tdk_terpakai > 0)
+							<tr>
+								<td>{{$item->barang->nama}}</td>
+								<td class="text-center">{{round($item->tdk_terpakai, 2)}} {{$item->barang->keterangan}}</td>
+								<td class="text-center">{{round($item->terpakai, 2)}} {{$item->barang->keterangan}}</td>
+							</tr>
+						@endif
 					@endforeach
 				@endif
 			</tbody>

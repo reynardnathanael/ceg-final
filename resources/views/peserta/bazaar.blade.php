@@ -44,7 +44,7 @@
 			<a class="btn-bazaar" href="{{route('peserta.bazaar', 'beli')}}">Beli</a>
 		</div>
 		<div class="col d-flex justify-content-center">
-			<a class="btn-bazaar" href="">Jual</a>
+			<a class="btn-bazaar" href="{{route('peserta.bazaar', 'jual')}}">Jual Produk</a>
 		</div>
 	</div>
 	<div class="row d-flex justify-content-center">
@@ -68,18 +68,17 @@
 					@if (count($history) > 0)
 						@foreach ($history as $item)
 							<tr>
+								<td>{{$loop->iteration}}</td>
+								<td>{{$item->barang->nama}}</td>
+								<td>{{$item->status}}</td>
+								<td>{{$item->jml}} {{$item->barang->keterangan}}</td>
 								@if ($item->status == 'beli')
-									<td>{{$loop->iteration}}</td>
-									<td>{{$item->barang->nama}}</td>
-									<td>{{$item->status}}</td>
-									<td>{{$item->jml}} {{$item->barang->keterangan}}</td>
-									<td style="color: red">- {{number_format($item->harga)}}</td>
-									{{-- <td>{{$item->bulan->nama}}</td>
-									<td>{{date('H:i:s', strtotime($item->created_at))}}</td> --}}
-								{{-- @else
-									<td style="color: greenyellow">+ {{number_format($item->harga)}}</td> --}}
+									<td style="color: red">- {{$item->harga}}</td>
+								@else
+									<td style="color: greenyellow">+ {{$item->harga}}</td>
 								@endif
-								
+								{{-- <td>{{$item->bulan->nama}}</td>
+								<td>{{date('H:i:s', strtotime($item->created_at))}}</td> --}} --}}
 							</tr>
 						@endforeach
 					@endif
@@ -171,7 +170,7 @@
 				<table class="table table-sm">
 					<thead>
 						<tr>
-							<th>Nama Alat</th>
+							<th>Nama Produk</th>
 							<th>Stok</th>
 							<th style="width: 120px">Harga Jual</th>
 							<th></th>
@@ -180,54 +179,21 @@
 					<tbody>
 						@if (count($inventory) > 0)
 							@foreach ($inventory as $item)
-								@if ($item->barang->jenis == 'alat')
+								@if ($item->barang->jenis == 'produk')
 									<tr>
 										<td>{{$item->barang->nama}}</td>
 										<td>{{$item->tdk_terpakai}}</td>
 										<td>{{number_format($item->barang->harga_jual)}} / {{$item->barang->keterangan}}</td>
 										<td>
 											<input type="hidden" name="arr_id[]" value="{{$item->barang->id}}">
-											<input type="number" class="form-control" name="arr_qty[]" max="{{$item->tdk_terpakai}}" min="1">
+											<input type="number" class="form-control" name="arr_qty[]" step="0.01" min="0" max={{$item->tdk_terpakai}}>
 										</td>
 									</tr>
 								@endif
 							@endforeach
 						@else
 						<tr>
-							<td class="text-center" colspan="4">Belum ada alat yang bisa dijual !</td>
-						</tr>
-						@endif
-					</tbody>
-				</table>
-			</div>
-			<div class="col">
-				<table class="table table-sm">
-					<thead>
-						<tr>
-							<th>Nama Bahan</th>
-							<th>Stok</th>
-							<th>Harga Jual</th>
-							<th></th>
-						</tr>
-					</thead>
-					<tbody>
-						@if (count($inventory) > 0)
-							@foreach ($inventory as $item)
-								@if ($item->barang->jenis == 'bahan' && $item->barang->nama != "Karagenan")
-									<tr>
-										<td>{{$item->barang->nama}}</td>
-										<td>{{round($item->tdk_terpakai, 2)}}</td>
-										<td>{{number_format($item->barang->harga_jual)}} / {{$item->barang->keterangan}}</td>
-										<td>
-											<input type="hidden" name="arr_id[]" value="{{$item->barang->id}}">
-											<input type="number" class="form-control" name="arr_qty[]" max="{{$item->tdk_terpakai}}" min="1">
-										</td>
-									</tr>
-								@endif
-							@endforeach
-						@else
-						<tr>
-							<td class="text-center" colspan="4">Belum ada bahan yang bisa dijual !</td>
+							<td class="text-center" colspan="4">Belum ada produk yang bisa dijual !</td>
 						</tr>
 						@endif
 					</tbody>

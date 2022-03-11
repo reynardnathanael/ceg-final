@@ -47,26 +47,26 @@ class PesertaController extends Controller
 		$barang = Inventoris::where('users_id', Auth::user()->id)->get();
 		$arr_produk = array();
 		$counter = 0;
-		foreach ($barang as $item) {
-			if ($item->barang->jenis == 'produk') {
-				$arr_produk[$counter]['nama'] = $item->barang->nama;
-				$arr_produk[$counter]['satuan'] = $item->barang->keterangan;
-				$arr_produk[$counter]['terjual'] = $item->terpakai;
-				$pending = HistoryFactory::where('users_id', Auth::user()->id)->where('barang_id', $item->barang->id)->where('jam_selesai', '>', $now)->get();
-				if (count($pending) > 0) {
-					$jumlah = 0;
-					foreach ($pending as $value) {
-						$jumlah += $value->jml;
-					}
-					$arr_produk[$counter]['stok'] = $item->tdk_terpakai - $jumlah;
-					$arr_produk[$counter]['pending'] = $jumlah;
-				} else {
-					$arr_produk[$counter]['stok'] = $item->tdk_terpakai;
-					$arr_produk[$counter]['pending'] = 0;
-				}
-				$counter++;
-			}
-		}
+		// foreach ($barang as $item) {
+		// 	if ($item->barang->jenis == 'produk') {
+		// 		$arr_produk[$counter]['nama'] = $item->barang->nama;
+		// 		$arr_produk[$counter]['satuan'] = $item->barang->keterangan;
+		// 		$arr_produk[$counter]['terjual'] = $item->terpakai;
+		// 		$pending = HistoryFactory::where('users_id', Auth::user()->id)->where('barang_id', $item->barang->id)->where('jam_selesai', '>', $now)->get();
+		// 		if (count($pending) > 0) {
+		// 			$jumlah = 0;
+		// 			foreach ($pending as $value) {
+		// 				$jumlah += $value->jml;
+		// 			}
+		// 			$arr_produk[$counter]['stok'] = $item->tdk_terpakai - $jumlah;
+		// 			$arr_produk[$counter]['pending'] = $jumlah;
+		// 		} else {
+		// 			$arr_produk[$counter]['stok'] = $item->tdk_terpakai;
+		// 			$arr_produk[$counter]['pending'] = 0;
+		// 		}
+		// 		$counter++;
+		// 	}
+		// }
 		return view('peserta.inventory', compact('location', 'barang', 'arr_produk'));
 	}
 
@@ -81,7 +81,7 @@ class PesertaController extends Controller
 			$barang = Barang::where('jenis', '<>', 'produk')->get();
 			return view('peserta.bazaar', compact('location', 'barang', 'status'));
 		} elseif ($status == 'jual') {
-			$inventory = Inventoris::where('users_id', Auth::user()->id)->where('tdk_terpakai', '>', 0)->get();
+			$inventory = Inventoris::join('barang', 'barang.id', '=', 'inventoris.barang_id')->where('users_id', Auth::user()->id)->where('tdk_terpakai', '>', 0)->where('barang.jenis', '=', 'produk')->get();
 			return view('peserta.bazaar', compact('location', 'inventory', 'status'));
 		} elseif ($status == null) {
 			$history = HistoryBazaar::where('users_id', Auth::user()->id)->orderBy('created_at', 'desc')->get();
@@ -136,31 +136,31 @@ class PesertaController extends Controller
 			return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
 		} else {
 			$total = 0;
-			// $now = date('H:i:s');
-			// $bulan_now = Bulan::where('jam_mulai', '<=', $now)->where('jam_selesai', '>=', $now)->first();
-			// foreach ($request->arr_id as $key => $value) {
-			// 	if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0) {
-			// 		$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $value)->first();
-			// 		if ($old != null) {
-			// 			$old->tdk_terpakai -= $request->arr_qty[$key];
-			// 			$old->terpakai += $request->arr_qty[$key];
-			// 			$old->save();
-			// 		}
-			// 		$barang = Barang::find($value);
-			// 		$total += $barang->harga_jual * $request->arr_qty[$key];
-			// 		$history = new HistoryThrift;
-			// 		$history->barang_id = $value;
-			// 		$history->users_id = Auth::user()->id;
-			// 		$history->status = 'jual';
-			// 		$history->jml = $request->arr_qty[$key];
-			// 		$history->harga = $request->arr_qty[$key] * $barang->harga_jual;
-			// 		$history->bulan_id = $bulan_now->id;
-			// 		$history->save();
-			// 	}
-			// }
-			// $user = User::find(Auth::user()->id);
-			// $user->saldo += $total;
-			// $user->save();
+			$now = date('H:i:s');
+			$bulan_now = Bulan::where('jam_mulai', '<=', $now)->where('jam_selesai', '>=', $now)->first();
+			foreach ($request->arr_id as $key => $value) {
+				$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $value)->first();
+				if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0 && $request->arr_qty[$key] <= $old->tdk_terpakai) {
+					if ($old != null) {
+						$old->tdk_terpakai -= $request->arr_qty[$key];
+						$old->terpakai += $request->arr_qty[$key];
+						$old->save();
+					}
+					$barang = Barang::find($value);
+					$total += $barang->harga_jual * $request->arr_qty[$key];
+					$history = new HistoryBazaar;
+					$history->barang_id = $value;
+					$history->users_id = Auth::user()->id;
+					$history->status = 'jual';
+					$history->jml = $request->arr_qty[$key];
+					$history->harga = $request->arr_qty[$key] * $barang->harga_jual;
+					$history->bulan_id = $bulan_now->id;
+					$history->save();
+				}
+			}
+			$user = User::find(Auth::user()->id);
+			$user->saldo += $total;
+			$user->save();
 
 			return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dijual ! Cek Inventori sekarang');
 		}
@@ -303,7 +303,7 @@ class PesertaController extends Controller
 	{
 		$barang = Barang::find($request->id);
 		$temp_price = ($barang->harga_beli * 0.75) * (int)$request->qty;
-		$price = number_format($temp_price);
+		$price = $temp_price;
 		return response()->json(array(
 			'msg' => $price,
 		), 200);
