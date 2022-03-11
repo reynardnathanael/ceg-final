@@ -60,8 +60,8 @@
 						<th>Status</th>
 						<th>Jumlah</th>
 						<th>Subtotal</th>
-						{{-- <th>Bulan</th>
-						<th>Pukul</th> --}}
+						<th>Bulan</th>
+						<th>Pukul</th>
 					</tr>
 				</thead>
 				<tbody>

@@ -4,9 +4,25 @@
 @endsection
 
 @section('content')
+
+    
+    @if ($kesempatan == null)
+    <div class="row">
+        <div class="col-sm-2"></div>
+        <div class="col-sm-8"><h5 style="text-center">Kunjungi gathertown untuk mendapat kesempatan bermain flipcard!</h5></div>
+        <div class="col-sm-2"></div>
+    </div>
+    
+    @elseif ($kesempatan->tdk_terpakai > 0)
+    <div class="row">
+        <div class="col-sm-2"></div>
+        <div class="col-sm-8"><h5 style="text-center">Kesempatan bermain flipcard : {{$kesempatan->tdk_terpakai}}</h5></div>
+        <div class="col-sm-2"></div>
+    </div>
+    
     <div class="container">
         
-        @for ($i = 0; $i <= 3; $i++)
+        @for ($i = 1; $i < 5; $i++)
             @php
                 $var = mt_rand(1, count($barang))
             @endphp
@@ -21,6 +37,14 @@
             @endforeach
         @endfor
     </div>
+    @else
+    <div class="row">
+        <div class="col-sm-2"></div>
+        <div class="col-sm-8"><h5 style="text-center">Kunjungi gathertown untuk mendapat kesempatan bermain flipcard!</h5></div>
+        <div class="col-sm-2"></div>
+    </div>
+    @endif
+    
     
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
     <script>

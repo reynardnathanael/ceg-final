@@ -66,7 +66,22 @@
                 <div class="mb-3 text-right">
                     <button class="btn btn-info" type="submit">Submit</button>
                 </div>
-		</form>
+		    </form>
+
+            <form action="{{route('admin.update.gathertown.flipcard')}}" method="post">
+                @csrf
+                <div class="mb-3">
+                    <label for="">Pilih Tim</label>
+                    <select id="tim" class="form-control" name="tim">
+                        @foreach ($tim as $item)
+                            <option value="{{$item->id}}">{{$item->name}}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="mb-3 text-right">
+                    <button class="btn btn-info" type="submit">Beri 1 kesempatan flip-card</button>
+                </div>
+            </form>
 	</div>
 
 	<div class="col-6" id="div_history">
