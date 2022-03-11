@@ -623,7 +623,7 @@ class PesertaController extends Controller
 			'Alat penyaring' => 1,
 			'Larutan Asam Laktat' => $jmlAsamLaktat,
 			'Metanol' => $jmlmetanol,
-			'Toluen' => $jmltoluene,
+			'Toluene' => $jmltoluene,
 			'Tin Octonoate' => $jmltin,
 			'Zinc Diiminate' => $jmlzinc,
 		];
@@ -635,7 +635,7 @@ class PesertaController extends Controller
 				$arr_larutan[] = $item;
 			} elseif ($item->barang->nama == 'Metanol') {
 				$arr_larutan[] = $item;
-			} elseif ($item->barang->nama == 'Toluen') {
+			} elseif ($item->barang->nama == 'Toluene') {
 				$arr_larutan[] = $item;
 			} elseif ($item->barang->nama == 'Tin Octonoate') {
 				$arr_larutan[] = $item;
@@ -672,7 +672,7 @@ class PesertaController extends Controller
 				} elseif ($larutan->barang->nama == 'Metanol') {
 					$tdkterpakai -= $jmlmetanol;
 					$terpakai += $jmlmetanol;
-				} elseif ($larutan->barang->nama == 'Toluen') {
+				} elseif ($larutan->barang->nama == 'Toluene') {
 					$tdkterpakai -= $jmltoluene;
 					$terpakai += $jmltoluene;
 				} elseif ($larutan->barang->nama == 'Tin Octonoate') {
@@ -709,7 +709,8 @@ class PesertaController extends Controller
 		} else {
 			// dump($arr_inven);
 			// dd($arr_kekurangan);
-			return redirect()->back()->with('failed', $arr_kekurangan);
+			// return redirect()->back()->with('failed', $arr_kekurangan);
+			return redirect()->back()->with('failed', 'Bahan tidak cukup');
 		}
 	}
 
