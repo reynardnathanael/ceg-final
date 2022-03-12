@@ -524,7 +524,7 @@ class AdminController extends Controller
 		}
 		
 		$alat = Inventoris::where('users_id', $request->tim)->where('barang_id', $request->alat)->first();
-		return redirect()->back()->with('success', 'Alat '.$alat->nama.' berhasil ditambahkan !');
+		return redirect()->back()->with('success', 'Alat berhasil ditambahkan !');
 	}
 
 	public function update_gathertown_bahan(Request $request){
@@ -544,7 +544,7 @@ class AdminController extends Controller
 		}
 		
 		$bahan = Inventoris::where('users_id', $request->tim)->where('barang_id', $request->alat)->first();
-		return redirect()->back()->with('success', 'Bahan '.$alat->nama.' berhasil ditambahkan !');
+		return redirect()->back()->with('success',  'berhasil ditambahkan !');
 	}
 
 	public function update_gathertown_flipcard(Request $request){

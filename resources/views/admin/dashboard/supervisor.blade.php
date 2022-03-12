@@ -27,7 +27,7 @@
 				<div class="mb-3">
 					<label class="font-weight-bold" for="">Harga Supervisor Bulan Ini : {{number_format($bulan_now->harga_spv)}}</label>
 					<br>
-					<label class="font-weight-bold" for="">Harga Supervisor Spesial : {{number_format($special->value)}}</label>
+					{{-- <label class="font-weight-bold" for="">Harga Supervisor Spesial : {{number_format($special->value)}}</label> --}}
 				</div>
 				<div class="mb-3">
 					<label for="">Pilih Tim</label>
@@ -42,10 +42,10 @@
 						<input type="radio" id="customRadio1" name="hargaSPV" value="{{$bulan_now->harga_spv}}" class="custom-control-input">
 						<label class="custom-control-label" for="customRadio1">Konsultasi Normal</label>
 					</div>
-					<div class="custom-control custom-radio">
+					{{-- <div class="custom-control custom-radio">
 						<input type="radio" id="customRadio2" name="hargaSPV" value="{{$special->value}}" class="custom-control-input">
 						<label class="custom-control-label" for="customRadio2">Konsultasi Spesial</label>
-					</div>
+					</div> --}}
 				</div>
 				<div class="mb-3 text-right">
 					<button class="btn btn-info" type="submit">Submit</button>
