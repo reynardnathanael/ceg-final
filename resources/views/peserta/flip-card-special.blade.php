@@ -21,11 +21,12 @@
     </div>
     
     <div class="container">
+        @php
+            $var = 60
+        @endphp
         
         @for ($i = 1; $i < 5; $i++)
-            @php
-                $var = mt_rand(1, count($barang))
-            @endphp
+            
             
             @foreach ($barang as $item)
                 @if ($item->id == $var)
@@ -35,6 +36,10 @@
                     </form>
                 @endif
             @endforeach
+            
+            @php
+                $var += 1
+            @endphp
         @endfor
     </div>
     @else
