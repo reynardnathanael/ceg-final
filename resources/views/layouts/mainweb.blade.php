@@ -83,6 +83,9 @@ https://www.tooplate.com/view/2115-marvel
 								<li class="nav-item">
 									<a href="{{route('peserta.flip-card')}}" class="nav-link"><span data-hover="Flip Card" @if($location == 'flip-card') style="color: #3ffbbe;" @endif>Flip Card</span></a>
 								</li>
+								<li class="nav-item">
+									<a href="{{route('peserta.flip-card-special')}}" class="nav-link"><span data-hover="Special Card" @if($location == 'flip-card-special') style="color: #3ffbbe;" @endif>Special Card</span></a>
+								</li>
 							@endif
 						@endif
 						<li class="nav-item">

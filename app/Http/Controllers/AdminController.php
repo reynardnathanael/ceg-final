@@ -544,7 +544,7 @@ class AdminController extends Controller
 		}
 		
 		$bahan = Inventoris::where('users_id', $request->tim)->where('barang_id', $request->alat)->first();
-		return redirect()->back()->with('success',  'berhasil ditambahkan !');
+		return redirect()->back()->with('success',  'Barang berhasil ditambahkan !');
 	}
 
 	public function update_gathertown_flipcard(Request $request){
@@ -564,6 +564,26 @@ class AdminController extends Controller
 		}
 		
 		$kesempatan = Inventoris::where('users_id', $request->tim)->where('barang_id', 31)->first();
+		return redirect()->back()->with('success', 'Kesempatan flipcard berhasil ditambahkan !');
+	}
+
+	public function update_gathertown_flipcard_special(Request $request){
+		$this->authorize('admin');
+	
+		$kesempatan = Inventoris::where('users_id', $request->tim)->where('barang_id', 32)->first();
+		if ($kesempatan != null) {
+			$kesempatan->tdk_terpakai += 1;
+			$kesempatan->save();
+		} else {
+			$new = new Inventoris;
+			$new->users_id = $request->tim;
+			$new->barang_id = 32;
+			$new->tdk_terpakai = 1;
+			$new->terpakai = 0;
+			$new->save();
+		}
+		
+		$kesempatan = Inventoris::where('users_id', $request->tim)->where('barang_id', 32)->first();
 		return redirect()->back()->with('success', 'Kesempatan flipcard berhasil ditambahkan !');
 	}
 

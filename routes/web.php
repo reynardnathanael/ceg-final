@@ -35,6 +35,7 @@ Route::middleware(['auth'])->group(function () {
 		Route::post('/update/gathertown/alat', 'AdminController@update_gathertown_alat')->name('update.gathertown.alat');
 		Route::post('/update/gathertown/bahan', 'AdminController@update_gathertown_bahan')->name('update.gathertown.bahan');
 		Route::post('/update/gathertown/flipcard', 'AdminController@update_gathertown_flipcard')->name('update.gathertown.flipcard');
+		Route::post('/update/gathertown/flipcard_special', 'AdminController@update_gathertown_flipcard_special')->name('update.gathertown.flipcard-special');
 		Route::post('/get/factory/primer', 'AdminController@get_factory_primer')->name('get.factory.primer');
 		Route::post('/get/factory/calc', 'AdminController@get_factory_calc')->name('get.factory.calc');
 
@@ -102,7 +103,9 @@ Route::middleware(['auth'])->group(function () {
 				Route::group(['middleware' => 'prevent-back-history'],function(){
 					Auth::routes();
 					Route::get('/flip-card', 'PesertaController@flip')->name('flip-card');
-					Route::post('/flip-card/submit/{var?}', 'PesertaController@flip_post')->name('flip-card.post');
+					Route::post('/flip-card/submit/{var?}', 'PesertaController@flip_postl')->name('flip-card.post');
+					Route::get('/flip-card-special', 'PesertaController@flip_special')->name('flip-card-special');
+					Route::post('/flip-card-special/submit/{var?}', 'PesertaController@flip_post_special')->name('flip-card-special.post');
 				});
 				
 				Route::get('/bank', 'PesertaController@bank')->name('bank');

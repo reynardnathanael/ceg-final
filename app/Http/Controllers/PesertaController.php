@@ -749,4 +749,30 @@ class PesertaController extends Controller
 		}
 		return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
 	}
+
+	public function flip_special()
+	{
+		$this->authorize('peserta');
+		$location = 'flip-card-special';
+		$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 32)->first();
+		$barang = Barang::where('jenis', '<>', 'produk')->get();
+		return view('peserta.flip-card-special', compact('location', 'barang', 'kesempatan'));
+	}
+
+	public function flip_post_special($var)
+	{
+		$this->authorize('peserta');
+		$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $var)->first();
+		if ($old != null) {
+			$old->tdk_terpakai += 1;
+			$old->save();
+		} else {
+			$new = new Inventoris;
+			$new->users_id = Auth::user()->id;
+			$new->barang_id = $var;
+			$new->tdk_terpakai = 1;
+			$new->save();
+		}
+		return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
+	}
 }
