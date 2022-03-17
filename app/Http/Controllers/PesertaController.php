@@ -736,43 +736,65 @@ class PesertaController extends Controller
 	public function flip_post($var)
 	{
 		$this->authorize('peserta');
-		$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $var)->first();
-		if ($old != null) {
-			$old->tdk_terpakai += 1;
-			$old->save();
-		} else {
-			$new = new Inventoris;
-			$new->users_id = Auth::user()->id;
-			$new->barang_id = $var;
-			$new->tdk_terpakai = 1;
-			$new->save();
+		if($var != 100) {
+			$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $var)->first();
+			if ($old != null) {
+				$old->tdk_terpakai += 1;
+				$old->save();
+			} else {
+				$new = new Inventoris;
+				$new->users_id = Auth::user()->id;
+				$new->barang_id = $var;
+				$new->tdk_terpakai = 1;
+				$new->save();
+			}
+			$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 58)->first();
+			$kesempatan->tdk_terpakai -= 1;
+			$kesempatan->save();
+			return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
 		}
-		return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
+		else {
+			$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 58)->first();
+			$kesempatan->tdk_terpakai -= 1;
+			$kesempatan->save();
+			return redirect(route('peserta.inventory'))->with('error', 'Waktu habis!');
+		}
 	}
-
+	
 	public function flip_special()
 	{
 		$this->authorize('peserta');
 		$location = 'flip-card-special';
 		$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 59)->first();
-		$barang = Barang::where('jenis', '<>', 'produk')->get();
+		$barang = Barang::where('jenis', '=', 'bonus')->get();
 		return view('peserta.flip-card-special', compact('location', 'barang', 'kesempatan'));
 	}
 
 	public function flip_post_special($var)
 	{
 		$this->authorize('peserta');
-		$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $var)->first();
-		if ($old != null) {
-			$old->tdk_terpakai += 1;
-			$old->save();
-		} else {
-			$new = new Inventoris;
-			$new->users_id = Auth::user()->id;
-			$new->barang_id = $var;
-			$new->tdk_terpakai = 1;
-			$new->save();
+		if($var != 100) {
+			$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $var)->first();
+			if ($old != null) {
+				$old->tdk_terpakai += 1;
+				$old->save();
+			} else {
+				$new = new Inventoris;
+				$new->users_id = Auth::user()->id;
+				$new->barang_id = $var;
+				$new->tdk_terpakai = 1;
+				$new->save();
+			}
+			$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 59)->first();
+			$kesempatan->tdk_terpakai -= 1;
+			$kesempatan->save();
+			return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
 		}
-		return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
+		else {
+			$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 59)->first();
+			$kesempatan->tdk_terpakai -= 1;
+			$kesempatan->save();
+			return redirect(route('peserta.inventory'))->with('error', 'Waktu habis!');
+		}
 	}
 }

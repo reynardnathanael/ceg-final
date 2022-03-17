@@ -37,9 +37,9 @@
             @endforeach
         @endforeach
         <h3 class="timer" style="white-space: nowrap; display:inline-block"> <span class="min"></span>:<span class="sec"></span></h3>
-        {{-- <form type="hidden" id="myForm" action="{{ route('peserta.flip-card-special.post', 100) }}" method="POST" style="white-space: nowrap; display:inline-block">
+        <form id="myForm" action="{{ route('peserta.flip-card-special.post', 100) }}" method="POST">
             @csrf
-        </form> --}}
+        </form>
         {{-- @for ($i = 1; $i < 5; $i++)
             @foreach ($barang as $item)
                 @if ($item->id == $var)
@@ -80,7 +80,7 @@
             var m = $('.min', timer),
             s = $('.sec', timer);
             if(seconds === 0){
-                // $('#myForm').submit();
+                $('#myForm').submit();
             }
             else{
                 seconds--
