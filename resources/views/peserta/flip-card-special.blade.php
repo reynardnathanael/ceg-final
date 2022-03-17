@@ -22,17 +22,30 @@
     
     <div class="container">
         @php
-            $var = 60
+            $arr = array(60,61,62,63);
+            shuffle($arr);
         @endphp
         
-        @for ($i = 1; $i < 5; $i++)
-            
-            
+        @foreach ($arr as $angka)
+            @foreach ($barang as $item)
+                @if ($item->id == $angka)
+                    <form action="{{ route('peserta.flip-card-special.post', $angka) }}" method="POST" style="white-space: nowrap; display:inline-block">
+                        @csrf
+                        <button id="btnClick" onclick="click()" style="height: 8cm; width:5cm; margin:1cm" value="{{$item->id}}" type="submit"></button>
+                    </form>
+                @endif
+            @endforeach
+        @endforeach
+        <h3 class="timer" style="white-space: nowrap; display:inline-block"> <span class="min"></span>:<span class="sec"></span></h3>
+        {{-- <form type="hidden" id="myForm" action="{{ route('peserta.flip-card-special.post', 100) }}" method="POST" style="white-space: nowrap; display:inline-block">
+            @csrf
+        </form> --}}
+        {{-- @for ($i = 1; $i < 5; $i++)
             @foreach ($barang as $item)
                 @if ($item->id == $var)
                     <form action="{{ route('peserta.flip-card-special.post', $var) }}" method="POST" style="white-space: nowrap; display:inline-block">
                         @csrf
-                        <button id="btnClick" onclick="click()" style="height: 8cm; width:5cm; margin:1cm" value="{{$item->id}}" type="submit"></button>
+                        <button id="btnClick" onclick="click()" style="height: 8cm; width:5cm; margin:1cm" value="{{$item->id}}" type="submit">{{$var}}</button>
                     </form>
                 @endif
             @endforeach
@@ -40,7 +53,7 @@
             @php
                 $var += 1
             @endphp
-        @endfor
+        @endfor --}}
     </div>
     @else
     <div class="row">
@@ -53,8 +66,31 @@
     
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
     <script>
+        var timer = $('.timer');
+        var leadingZero = function(n){
+            if(n<10&&n>=0) return '0' + n;
+            else return n;
+        }
+        var minutes = 0;
+        var seconds = 20;
+        var clicked = true;
+        var counter;
+
+        counter = setInterval(function(){
+            var m = $('.min', timer),
+            s = $('.sec', timer);
+            if(seconds === 0){
+                // $('#myForm').submit();
+            }
+            else{
+                seconds--
+            }
+            m.text(minutes);
+            s.text(leadingZero(seconds));
+        }, 1000);
+        
         function click() {
-            $(this).text("TES");
+            $("#btnClick").html(`<h4>Tes</h4>`);
         }
     </script>
 @endsection

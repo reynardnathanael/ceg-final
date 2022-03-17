@@ -754,7 +754,7 @@ class PesertaController extends Controller
 	{
 		$this->authorize('peserta');
 		$location = 'flip-card-special';
-		$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 32)->first();
+		$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 59)->first();
 		$barang = Barang::where('jenis', '<>', 'produk')->get();
 		return view('peserta.flip-card-special', compact('location', 'barang', 'kesempatan'));
 	}
