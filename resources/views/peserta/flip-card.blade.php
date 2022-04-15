@@ -8,16 +8,12 @@
     
     @if ($kesempatan == null)
     <div class="row">
-        <div class="col-sm-2"></div>
-        <div class="col-sm-8"><h5 style="text-center">Kunjungi gathertown untuk mendapat kesempatan bermain flipcard!</h5></div>
-        <div class="col-sm-2"></div>
+        <div class="col-12 text-center"><h5 style="text-center">Kunjungi gathertown untuk mendapat kesempatan bermain flipcard!</h5></div>
     </div>
     
     @elseif ($kesempatan->tdk_terpakai > 0)
     <div class="row">
-        <div class="col-sm-2"></div>
-        <div class="col-sm-8"><h5 style="text-center">Kesempatan bermain flipcard : {{$kesempatan->tdk_terpakai}}</h5></div>
-        <div class="col-sm-2"></div>
+        <div class="col-12 text-center"><h5 style="text-center">Kesempatan bermain flipcard : {{$kesempatan->tdk_terpakai}}</h5></div>
     </div>
     
     <div class="container">
@@ -44,9 +40,7 @@
     </div>
     @else
     <div class="row">
-        <div class="col-sm-2"></div>
-        <div class="col-sm-8"><h5 style="text-center">Kunjungi gathertown untuk mendapat kesempatan bermain flipcard!</h5></div>
-        <div class="col-sm-2"></div>
+        <div class="col-12 text-center"><h5>Kunjungi gathertown untuk mendapat kesempatan bermain flipcard!</h5></div>
     </div>
     @endif
     

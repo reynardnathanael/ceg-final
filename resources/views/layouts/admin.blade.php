@@ -21,7 +21,7 @@
 	<link href="{{asset('admin/css/sb-admin-2.min.css')}}" rel="stylesheet">
 	<link href="{{asset('admin/vendor/datatables/dataTables.bootstrap4.min.css')}}" rel="stylesheet">
 	
-	<link rel="shortcut icon" href="{{asset('admin/img/logo/favicon.ico')}}">
+	<link rel="shortcut icon" href="{{asset("mainweb/images/icon/title_leaf.ico")}}">
 
 </head>
 
@@ -35,7 +35,7 @@
 
             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center my-4" href="javascript:void(0)">
-                <img src="{{asset('admin/img/logo/landscape_horizontal.png')}}" class="img-fluid" alt="">
+                <img src="{{asset("mainweb/images/logo/landscape_horizontal.png")}}" class="img-fluid" alt="">
             </a>
 
             <!-- Divider -->
