@@ -264,7 +264,7 @@ class PesertaController extends Controller
 			$bulan_now = Bulan::where('jam_mulai', '<=', $now)->where('jam_selesai', '>=', $now)->first();
 			foreach ($request->arr_id as $key => $value) {
 				$data = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $value)->first();
-				if ($request->arr_qty[$key] <= $data->tdk_terpakai) {
+				if ($request->arr_qty[$key] <= $data->tdk_terpakai && $request->arr_qty[$key]%1 == 0) {
 					$barang = Barang::find($value);
 					$total += ($barang->harga_beli * 0.75) * $request->arr_qty[$key];
 				} else {
@@ -331,17 +331,31 @@ class PesertaController extends Controller
 		$pinjaman = HistoryBank::where('users_id', Auth::user()->id)->orderBy('transaksi_ke', 'asc')->groupBy('transaksi_ke')->select('transaksi_ke')->get();
 		$bukti_bayar = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', 1)->where('status', 'bayar')->sum('harga');
 		$pinjaman_terakhir = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', 1)->where('status', 'pinjam')->first();
-		$pinjaman_terakhir = $pinjaman_terakhir->harga;
-		$hutang = $pinjaman_terakhir - $bukti_bayar;
-		$arr_hutang = array();
-		for ($i = 1; $i <= 3; $i++) {
-			$hist_pinjam = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', $i)->where('status', 'pinjam')->sum('harga');
-			$hist_bayar = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', $i)->where('status', 'bayar')->sum('harga');
-			$arr_hutang[$i] = $hist_pinjam - $hist_bayar;
+		if($pinjaman_terakhir != null){
+		    $pinjaman_terakhir = $pinjaman_terakhir->harga;
+    		$hutang = $pinjaman_terakhir - $bukti_bayar;
+    		$arr_hutang = array();
+    		for ($i = 1; $i <= 3; $i++) {
+    			$hist_pinjam = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', $i)->where('status', 'pinjam')->sum('harga');
+    			$hist_bayar = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', $i)->where('status', 'bayar')->sum('harga');
+    			$arr_hutang[$i] = $hist_pinjam - $hist_bayar;
+    		}
+    		$setting = Setting::where('nama', 'like', 'bank_max%')->orderBy('nama')->get();
+    
+    		return view('peserta.bank', compact('location', 'history', 'pinjaman', 'setting', 'arr_hutang', 'hutang'));
 		}
-		$setting = Setting::where('nama', 'like', 'bank_max%')->orderBy('nama')->get();
-
-		return view('peserta.bank', compact('location', 'history', 'pinjaman', 'setting', 'arr_hutang', 'hutang'));
+		else{
+		    $hutang = 0;
+    		$arr_hutang = array();
+    		for ($i = 1; $i <= 3; $i++) {
+    			$hist_pinjam = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', $i)->where('status', 'pinjam')->sum('harga');
+    			$hist_bayar = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', $i)->where('status', 'bayar')->sum('harga');
+    			$arr_hutang[$i] = $hist_pinjam - $hist_bayar;
+    		}
+    		$setting = Setting::where('nama', 'like', 'bank_max%')->orderBy('nama')->get();
+    
+    		return view('peserta.bank', compact('location', 'history', 'pinjaman', 'setting', 'arr_hutang', 'hutang'));
+		}
 	}
 
 	public function bank_post(Request $request)
@@ -701,7 +715,7 @@ class PesertaController extends Controller
 			$pla = Barang::where('nama', 'PLA')->where('jenis', 'produk')->first();
 			$idproduk = $pla->id;
 
-			$checkPla = Inventoris::where('users_id', Auth::user()->id,)->where('barang_id', $idproduk)->first();
+			$checkPla = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $idproduk)->first();
 			if ($checkPla == null) {
 				$newInven = new Inventoris();
 				$newInven->users_id = Auth::user()->id;
@@ -736,29 +750,21 @@ class PesertaController extends Controller
 	public function flip_post($var)
 	{
 		$this->authorize('peserta');
-		if($var != 100) {
-			$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $var)->first();
-			if ($old != null) {
-				$old->tdk_terpakai += 1;
-				$old->save();
-			} else {
-				$new = new Inventoris;
-				$new->users_id = Auth::user()->id;
-				$new->barang_id = $var;
-				$new->tdk_terpakai = 1;
-				$new->save();
-			}
-			$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 58)->first();
-			$kesempatan->tdk_terpakai -= 1;
-			$kesempatan->save();
-			return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
+		$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $var)->first();
+		if ($old != null) {
+			$old->tdk_terpakai += 1;
+			$old->save();
+		} else {
+			$new = new Inventoris;
+			$new->users_id = Auth::user()->id;
+			$new->barang_id = $var;
+			$new->tdk_terpakai = 1;
+			$new->save();
 		}
-		else {
-			$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 58)->first();
-			$kesempatan->tdk_terpakai -= 1;
-			$kesempatan->save();
-			return redirect(route('peserta.inventory'))->with('error', 'Waktu habis!');
-		}
+		$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 58)->first();
+		$kesempatan->tdk_terpakai -= 1;
+		$kesempatan->save();
+		return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
 	}
 	
 	public function flip_special()
@@ -773,28 +779,20 @@ class PesertaController extends Controller
 	public function flip_post_special($var)
 	{
 		$this->authorize('peserta');
-		if($var != 100) {
-			$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $var)->first();
-			if ($old != null) {
-				$old->tdk_terpakai += 1;
-				$old->save();
-			} else {
-				$new = new Inventoris;
-				$new->users_id = Auth::user()->id;
-				$new->barang_id = $var;
-				$new->tdk_terpakai = 1;
-				$new->save();
-			}
-			$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 59)->first();
-			$kesempatan->tdk_terpakai -= 1;
-			$kesempatan->save();
-			return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
+		$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $var)->first();
+		if ($old != null) {
+			$old->tdk_terpakai += 1;
+			$old->save();
+		} else {
+			$new = new Inventoris;
+			$new->users_id = Auth::user()->id;
+			$new->barang_id = $var;
+			$new->tdk_terpakai = 1;
+			$new->save();
 		}
-		else {
-			$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 59)->first();
-			$kesempatan->tdk_terpakai -= 1;
-			$kesempatan->save();
-			return redirect(route('peserta.inventory'))->with('error', 'Waktu habis!');
-		}
+		$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 59)->first();
+		$kesempatan->tdk_terpakai -= 1;
+		$kesempatan->save();
+		return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
 	}
 }
