@@ -7,7 +7,7 @@
 @section('content')
 <div class="container" style="margin:0; position: absolute; top: 50%; left: 50%; -ms-transform: translate(-50%, -50%); transform: translate(-50%, -50%);">
     <div class="row justify-content-center">
-		<div class="col-md-8 col-11 card" style="background-color: transparent">
+		<div class="col-md-8 col-11 card shadow" style="background-color: transparent">
 			<div class="card-body">
 				<div class="row">
 					<div class="col-md-6 d-flex align-items-center justify-content-center">
@@ -17,7 +17,7 @@
 						<h3>CEG 2022 Final Stage</h3>
 						<form method="POST" action="{{ route('login') }}" class="contact-form">
 							@csrf
-							<div><input type="email" class="form-control @error('email') is-invalid @enderror" name="email" placeholder="Email Address">
+							<div><input type="email" style="color: #01934c;" class="form-control @error('email') is-invalid @enderror" name="email" placeholder="Email Address">
 							@error('email')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
@@ -25,7 +25,7 @@
                                 @enderror
 							</div>
 							
-							<div><input type="password" class="form-control  @error('password') is-invalid @enderror" name="password" placeholder="Password">
+							<div><input type="password" style="color: #01934c;" class="form-control  @error('password') is-invalid @enderror" name="password" placeholder="Password">
 							@error('password')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>

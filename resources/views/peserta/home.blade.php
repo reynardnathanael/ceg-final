@@ -46,7 +46,7 @@
                                     <h4>Jadwal Pergantian Season</h4>
                                 </th>
                             </tr>
-                            <tr class="text-center">
+                            <tr class="text-center" style="color: #01934c">
                                 <th>No.</th>
                                 <th>Nama Season</th>
                                 <th>Jam Mulai</th>
@@ -56,7 +56,7 @@
                         <tbody>
                             @foreach ($bulan as $item)
                                 <tr class="text-center"
-                                    @if (date('H:i:s') > $item->jam_mulai && date('H:i:s') < $item->jam_selesai) style="background-color: #1ec27a; color:#000" @endif>
+                                    @if (date('H:i:s') > $item->jam_mulai && date('H:i:s') < $item->jam_selesai) style="background-color: #8fe3ae; color:#000" @endif>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->nama }}</td>
                                     <td>{{ $item->jam_mulai }}</td>
@@ -68,7 +68,7 @@
                 </div>
                 {{-- <button type="button" class="btn btn-primary col-my-3" data-toggle="modal" data-target="#exampleModal" style="background-color: #28a745"> --}}
                 <button class="btn btn-primary col-my-3" style="background-color: #28a745">
-                    <a href="">
+                    <a href="" style="color: #b8ffc9 !important">
                         Link Zoom Section
                     </a>
                     

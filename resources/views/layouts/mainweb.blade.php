@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="">
     <meta name="author" content="">
-    <link rel="shortcut icon" href="{{asset("mainweb/images/icon/title_icon.ico")}}">
+    <link rel="shortcut icon" href="{{asset("mainweb/images/icon/title_leaf.ico")}}">
     <title>CEG 2022 - Final</title>
 
     <link rel="stylesheet" href="{{asset('mainweb/css/bootstrap.min.css')}}">
@@ -31,11 +31,11 @@ https://www.tooplate.com/view/2115-marvel
   <body>
 
     <!-- MENU -->
-    <nav id="navbar-main" class="navbar navbar-expand-sm navbar-light" style="background-image: linear-gradient(180deg, #120e25 , #001e12); border:none">
-        <div class="container">
+    <nav id="navbar-main" class="navbar navbar-expand-sm navbar-light shadow" style="background-color: #b8ffc9; border:none">
+        <div class="container-fluid">
 			<div>
 				<a href="{{url('/')}}"><img style="max-height: 60px; margin-right:10px" src="{{asset("mainweb/images/logo/ubaya_color.png")}}"></a>
-				<a href="{{url('/')}}"><img style="max-height: 80px;" src="{{asset("mainweb/images/logo/ceg_color_white.png")}}"></a>
+				<a href="{{url('/')}}"><img style="max-height: 80px;" src="{{asset("mainweb/images/logo/ceg_color_black.png")}}"></a>
 			</div>
 
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
@@ -102,7 +102,7 @@ https://www.tooplate.com/view/2115-marvel
 				<div>
 					<ul class="navbar-nav mx-auto">
 						<li class="nav-item">
-							<a href="{{url('login')}}" class="nav-link"><span data-hover="Login - Final CEG 2021">Login - Final CEG 2022</span></a>
+							<a href="{{url('login')}}" style="color: #5cc990" class="nav-link"><span data-hover="Login - Final CEG 2021">Login - Final CEG 2022</span></a>
 						</li>
 					</ul>
 				</div>
@@ -174,7 +174,7 @@ https://www.tooplate.com/view/2115-marvel
                <div class="row">
                     <div class="col-lg-12 col-12">                                
                         <p class="copyright-text text-center">Copyright &copy; 2020 CEG UBAYA 2022 Committee . All rights reserved</p>
-                        <p class="copyright-text text-center">Developed by <a rel="nofollow" href="javascript:void(0)" class="copyright">CEG 2021 Information System</a></p>
+                        <p class="copyright-text text-center">Developed by <a rel="nofollow" href="javascript:void(0)" class="copyright">CEG 2022 Information System</a></p>
                     </div>
                </div>
           </div>
