@@ -29,13 +29,13 @@
 	font-size: 1.5em; margin:0; color:#102f27 !important; text-align:center
 }
 .form-control{
-	color: white;
+	color: #01934c;
 }
 .form-control:focus{
-	color: white;
+	color: #01934c;
 }
 .select-input {
-	color: #fff;
+	color: #01934c;
 }
 .select-input:focus {
 	color: #231f1e !important;
