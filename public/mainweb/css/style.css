@@ -1,5 +1,9 @@
 body {
-	background-image: linear-gradient(to bottom right, #001e12 , #120e25); height:100vh; margin:0; display:flex; flex-direction:column; background-repeat:no-repeat; background-attachment: fixed;
+	height:100vh; 
+	margin:0; 
+	display:flex; 
+	flex-direction:column; 
+	background-color: #dcffe4;
 }
 
 @media(max-width:991px) {
@@ -16,4 +20,36 @@ body {
 	#login-header-image {
 		display: none;
 	}
+}
+
+.table{
+	color:#01934c;
+}
+
+.btn-info{
+	background-color: #5cc990;
+	border-color: #5cc990;
+}
+
+.btn-info:hover{
+	background-color: #01934c;
+	border-color: #01934c;
+}
+
+.btn-info, a {
+	color:#01934c !important;
+	font-weight: bold;
+}
+
+.btn-info:hover, a{
+	color:#5cc990 !important;
+	font-weight: bold;
+}
+
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_processing,
+.dataTables_wrapper .dataTables_paginate {
+  color:#01934c ;
 }

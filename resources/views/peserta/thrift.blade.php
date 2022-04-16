@@ -3,15 +3,15 @@
 @section('style')
 <style>
 	.btn-thrift{
-		font-size: 3em;
+		font-size: 2em;
 		font-weight: bold;
 		color: #231f1e !important;
-		background-color: #3ffbbe;
+		background-color: #5cc990;
 		width: 200px;
 		border-radius: 50px;
 	}
 	.btn-thrift:hover{
-		color: #3ffbbe !important;
+		color: #5cc990 !important;
 		background-color: #231f1e;
 	}
 </style>

@@ -5,7 +5,7 @@
 @endsection
 
 @section('content')
-<div class="row">
+< class="row">
     {{-- Alert Section --}}
     @if (session('success'))
     <div class="col-12">
@@ -36,7 +36,6 @@
     </div>
     @endif
 
-    <div class="">
         <form action="{{ route('peserta.factory.make-product') }}" method="POST">
             @csrf
             <p class="text-center">Mesin pembuat PLA</p>
@@ -82,7 +81,6 @@
             </table>
             <button type="submit" class="btn btn-success btn-lg btn-block">Proses</button>
         </form>
-    </div>
 
     {{-- <div class="col-6" id="div_history">
 
