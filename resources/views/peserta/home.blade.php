@@ -68,7 +68,7 @@
                 </div>
                 {{-- <button type="button" class="btn btn-primary col-my-3" data-toggle="modal" data-target="#exampleModal" style="background-color: #28a745"> --}}
                 <button class="btn btn-primary col-my-3" style="background-color: #28a745">
-                    <a href="">
+                    <a target="_blank" rel="noopener" href="https://ubaya-ac-id.zoom.us/j/94172484541?pwd=dDdtQ3ZubzY4THdhS2VubkJkZC90QT09">
                         Link Zoom Section
                     </a>
                     
@@ -99,7 +99,7 @@
         @endif
         @if ($bulan_now != null)
             <div class="col-12 my-5 text-center">
-                <h4>Modul Final : <br><a target="_blank" href="{{ $modul->value }}">{{ $modul->value }}</a></h4>
+                <h4>Modul Final : <br><a target="_blank" rel="noopener" href="{{ $modul->value }}">Klik aku!</a></h4>
                 <br>
                 <h4>Link Google Drive Pengumpulan Flowsheet :<br><a rel="noopener" target="_blank"
                         href="{{ Auth::user()->gdrive }}">{{ Auth::user()->gdrive }}</a></h4>

@@ -77,15 +77,20 @@ https://www.tooplate.com/view/2115-marvel
 								<li class="nav-item">
 									<a href="{{route('peserta.supervisor')}}" class="nav-link"><span data-hover="Supervisor" @if($location == 'supervisor') style="color: #3ffbbe;" @endif>Supervisor</span></a>
 								</li>
+								@if (strtolower($currMonth->nama) == 'winter')
 								<li class="nav-item">
 									<a href="{{route('peserta.factory')}}" class="nav-link"><span data-hover="Factory" @if($location == 'factory') style="color: #3ffbbe;" @endif>Factory</span></a>
 								</li>
+								@endif
+
+								
 								<li class="nav-item">
 									<a href="{{route('peserta.flip-card')}}" class="nav-link"><span data-hover="Flip Card" @if($location == 'flip-card') style="color: #3ffbbe;" @endif>Flip Card</span></a>
 								</li>
 								<li class="nav-item">
 									<a href="{{route('peserta.flip-card-special')}}" class="nav-link"><span data-hover="Special Card" @if($location == 'flip-card-special') style="color: #3ffbbe;" @endif>Special Card</span></a>
 								</li>
+								
 							@endif
 						@endif
 						<li class="nav-item">

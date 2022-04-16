@@ -58,7 +58,7 @@
 										<td class="align-middle">{{number_format($item->saldo)}}</td>
 										<td class="align-middle" style="max-width:250px">{{$item->gdrive}}</td>
 										<td>
-											<a href="#modalView" data-toggle="modal" onclick="viewAjax('history_grocery', {{$item->id}})" class="btn badge btn-danger">History Grocery</a>
+											{{-- <a href="#modalView" data-toggle="modal" onclick="viewAjax('history_grocery', {{$item->id}})" class="btn badge btn-danger">History Grocery</a> --}}
 											<a href="#modalView" data-toggle="modal" onclick="viewAjax('history_bank', {{$item->id}})" class="btn badge btn-warning">History Bank</a><br>
 											<a href="#modalView" data-toggle="modal" onclick="viewAjax('history_rnd', {{$item->id}})" class="btn badge btn-success">History R&D</a>
 											<a href="#modalView" data-toggle="modal" onclick="viewAjax('history_spv', {{$item->id}})" class="btn badge btn-info">History SPV</a><br>

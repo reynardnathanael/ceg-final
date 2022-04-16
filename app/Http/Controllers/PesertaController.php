@@ -747,6 +747,9 @@ class PesertaController extends Controller
 			$new->tdk_terpakai = 1;
 			$new->save();
 		}
+		$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 31)->first();
+		$kesempatan->tdk_terpakai -= 1;
+		$kesempatan->save();
 		return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
 	}
 
