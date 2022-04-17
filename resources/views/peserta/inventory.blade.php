@@ -30,7 +30,7 @@
 		</div>
 	</div>
 	@endif
-	<div class="col-4">
+	<div class="col-3">
 		<div class="row mb-2">
 			<div class="col">
 				<h4>Daftar Alat</h4>
@@ -62,7 +62,7 @@
 			</tbody>
 		</table>
 	</div>
-	<div class="col-4">
+	<div class="col-3">
 		<div class="row mb-2">
 			<div class="col">
 				<h4>Daftar Bahan</h4>
@@ -94,7 +94,7 @@
 			</tbody>
 		</table>
 	</div>
-	<div class="col-4">
+	<div class="col-3">
 		<div class="row mb-2">
 			<div class="col">
 				<h4>Daftar Produk</h4>
@@ -114,11 +114,46 @@
 			<tbody>
 				@if (count($barang) > 0)
 					@foreach ($barang as $item)
-						@if ($item->barang->jenis == 'produk' && $item->tdk_terpakai > 0)
+						@if ($item->barang->jenis == 'produk')
 							<tr>
 								<td>{{$item->barang->nama}}</td>
 								<td class="text-center">{{round($item->tdk_terpakai, 2)}} {{$item->barang->keterangan}}</td>
 								<td class="text-center">{{round($item->terpakai, 2)}} {{$item->barang->keterangan}}</td>
+							</tr>
+						@endif
+					@endforeach
+				@endif
+			</tbody>
+		</table>
+	</div>
+	<div class="col-3">
+		<div class="row mb-2">
+			<div class="col">
+				<h4>Daftar Bonus</h4>
+			</div>
+		</div>
+		<table class="table table-sm" id="myTable2">
+			<thead>
+				<tr class="text-center">
+					<th>Nama</th>
+					<th>Stok</th>
+					<th>Aksi</th>
+				</tr>
+			</thead>
+			<tbody>
+				@if (count($barang) > 0)
+					@foreach ($barang as $item)
+						@if ($item->barang->jenis == 'bonus')
+							<tr>
+								<td>{{$item->barang->nama}}</td>
+								<td class="text-center">{{round($item->tdk_terpakai, 2)}} {{$item->barang->keterangan}}</td>
+								<td class="text-center">
+									<form action="/bonus/redeem/{{$item->barang->id}}" method="POST">
+										@csrf
+										<button class="btn btn-sm btn-info">Pakai</button>
+									</form>
+									
+								</td>
 							</tr>
 						@endif
 					@endforeach

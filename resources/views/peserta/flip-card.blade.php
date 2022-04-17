@@ -34,7 +34,7 @@
         @endfor
 
         <h3 class="timer" style="white-space: nowrap; display:inline-block"> <span class="min"></span>:<span class="sec"></span></h3>
-        <form id="myForm" action="{{ route('peserta.flip-card.post', 100) }}" method="POST">
+        <form id="myForm" action="{{ route('peserta.flip-card.post', $var) }}" method="POST">
             @csrf
         </form>
     </div>

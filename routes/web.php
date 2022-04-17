@@ -100,6 +100,8 @@ Route::middleware(['auth'])->group(function () {
 				Route::post('/bazaar/jualbeli/submit', 'PesertaController@bazaar_post')->name('bazaar.post');
 				Route::post('/bazaar/getPrice', 'PesertaController@bazaar_getPrice')->name('bazaar.getPrice');
 
+				Route::post('/bonus/redeem/{id_barang}', 'PesertaController@redeemBonus')->name('bonus.redeem');
+				
 				Route::group(['middleware' => 'prevent-back-history'],function(){
 					Auth::routes();
 					Route::get('/flip-card', 'PesertaController@flip')->name('flip-card');

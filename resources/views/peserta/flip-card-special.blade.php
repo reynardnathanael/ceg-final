@@ -20,6 +20,8 @@
         @php
             $arr = array(60,61,62,63);
             shuffle($arr);
+
+            $var = mt_rand(60, 64);
         @endphp
         
         @foreach ($arr as $angka)
@@ -33,7 +35,7 @@
             @endforeach
         @endforeach
         <h3 class="timer" style="white-space: nowrap; display:inline-block"> <span class="min"></span>:<span class="sec"></span></h3>
-        <form id="myForm" action="{{ route('peserta.flip-card-special.post', 100) }}" method="POST">
+        <form id="myForm" action="{{ route('peserta.flip-card-special.post', $var) }}" method="POST">
             @csrf
         </form>
         {{-- @for ($i = 1; $i < 5; $i++)

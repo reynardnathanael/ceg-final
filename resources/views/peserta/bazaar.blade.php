@@ -37,6 +37,15 @@
 			</button>
 		</div>
 	</div>
+@elseif(session('diskon'))
+<div class="col-12">
+	<div class="alert alert-success alert-dismissible fade show" role="alert">
+		{{session('diskon')}}
+		<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+			<span aria-hidden="true">&times;</span>
+		</button>
+	</div>
+</div>
 @endif
 @if ($status == null)
 	<div class="row text-center mb-4">
@@ -44,7 +53,7 @@
 			<a class="btn-bazaar" href="{{route('peserta.bazaar', 'beli')}}">Beli</a>
 		</div>
 		<div class="col d-flex justify-content-center">
-			<a class="btn-bazaar" href="{{route('peserta.bazaar', 'jual')}}">Jual Produk</a>
+			<a class="btn-bazaar" href="{{route('peserta.bazaar', 'jual')}}">Jual</a>
 		</div>
 	</div>
 	<div class="row d-flex justify-content-center">
@@ -87,9 +96,13 @@
 		</div>
 	</div>
 @elseif ($status == 'beli')
+
 	<form action="{{route('peserta.bazaar.post')}}" method="post">
 		@csrf
 		<input type="hidden" name="status" value="beli">
+		@if(session('diskon'))
+		<input type="hidden" name="diskon" value="50">
+		@endif
 		<div class="row">
 			<div class="col">
 				<table class="table table-sm">

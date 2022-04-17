@@ -18,7 +18,7 @@ use App\Inventoris;
 use App\MinusRnd;
 use App\Setting;
 use App\User;
-
+use Carbon\Carbon;
 class PesertaController extends Controller
 {
 	public function index()
@@ -90,14 +90,20 @@ class PesertaController extends Controller
 	}
 
 	public function bazaar_post(Request $request)
-	{
+	{	
+		
 		$this->authorize('peserta');
 		if ($request->status == 'beli') {
 			$total = 0;
 			foreach ($request->arr_id as $key => $value) {
 				if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0) {
 					$barang = Barang::find($value);
-					$total += $barang->harga_beli * $request->arr_qty[$key];
+					if($request->diskon == "50"){
+						$total += ($barang->harga_beli * $request->arr_qty[$key]) * 0.5;
+					}
+					else{
+						$total += $barang->harga_beli * $request->arr_qty[$key];
+					}
 				}
 			}
 			if ($total <= Auth::user()->saldo) {
@@ -764,7 +770,7 @@ class PesertaController extends Controller
 		$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 58)->first();
 		$kesempatan->tdk_terpakai -= 1;
 		$kesempatan->save();
-		return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
+		return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil didapatkan ! Cek Inventori sekarang');
 	}
 	
 	public function flip_special()
@@ -793,6 +799,58 @@ class PesertaController extends Controller
 		$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 59)->first();
 		$kesempatan->tdk_terpakai -= 1;
 		$kesempatan->save();
-		return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
+		return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil didapatkan ! Cek Inventori sekarang');
+	}
+
+	public function redeemBonus($id_barang)
+	{
+		if($id_barang == 60){
+			$gold = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 60)->first();
+			if($gold->tdk_terpakai > 0){
+				$gold->tdk_terpakai -= 1;
+				$gold->save();
+				$user = User::find(Auth::user()->id);
+				$user->saldo += 15;
+				$user->save();
+				return redirect(route('peserta.inventory'))->with('success', 'Gold berhasil didapatkan !');
+			}
+		}
+		else if($id_barang == 61){
+			$gold = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 61)->first();
+			if($gold->tdk_terpakai > 0){
+				$gold->tdk_terpakai -= 1;
+				$gold->save();
+				$user = User::find(Auth::user()->id);
+				$user->saldo += 15;
+				$user->save();
+				return redirect(route('peserta.inventory'))->with('success', 'Gold berhasil didapatkan !');
+			}
+		}
+		else if($id_barang == 62){
+			$diskon = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 62)->first();
+			if($diskon->tdk_terpakai > 0){
+				$diskon->tdk_terpakai -= 1;
+				$diskon->save();
+				$location = 'bazaar';
+				$status = 'beli';
+				$barang = Barang::where('jenis', '<>', 'produk')->get();
+				return redirect(route('peserta.bazaar', compact('location', 'barang', 'status')))->with('diskon', 'Berhasil mendapatkan diskon 50% !');
+			}
+			
+		}
+		else if($id_barang == 63){
+			$free_spv = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 63)->first();
+			if($free_spv->tdk_terpakai > 0){
+				$free_spv->tdk_terpakai -= 1;
+			$free_spv->save();
+			$time = Carbon::now();
+			return redirect(route('peserta.inventory'))->with('success', 'Free konsultasi supervisor didapatkan ! Tunjukkan notifikasi ini ke supervisor ! Waktu redeem : '. $time);
+			}
+
+			
+		}
+
+		return redirect(route('peserta.inventory'))->with('error', 'Tidak bisa redeem bonus!');
+		
 	}
 }
