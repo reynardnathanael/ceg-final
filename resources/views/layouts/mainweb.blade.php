@@ -19,6 +19,17 @@
     <link rel="stylesheet" href="{{asset('mainweb/css/tooplate-style.css')}}">
     <link rel="stylesheet" href="{{asset('mainweb/css/style.css')}}">
 	
+	<style>
+        #particles-js {
+            width: 100%;
+            height: 120vh;
+            position: fixed;
+            top: -10%;
+            z-index: -2;
+            overflow: hidden;
+        }
+    </style>
+
 	@yield('style')
 <!--
 
@@ -116,6 +127,8 @@ https://www.tooplate.com/view/2115-marvel
 	</nav>
 	<br>
 	<br>
+
+	<div id="particles-js"></div>
 	<div class="container mt-5">
 		@guest
 			@yield('content')
@@ -196,6 +209,8 @@ https://www.tooplate.com/view/2115-marvel
     <script src="{{asset('mainweb/js/pagination.js')}}"></script>
 	<script src="https://unpkg.com/ionicons@5.2.3/dist/ionicons.js"></script>
 	<script type="text/javascript" src="{{asset('mainweb/DataTables/datatables.js')}}"></script>
+    <script src="{{ asset('mainweb/js/particles.js') }}"></script>
+    <script src="{{ asset('mainweb/js/app.js') }}"></script>
 	@yield('script')
 	@yield('modal')
 	@if ($currMonth != null)
