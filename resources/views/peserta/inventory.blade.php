@@ -30,12 +30,12 @@
 		</div>
 	</div>
 	@endif
-	<div class="col-3">
+	<div class="col-lg-3 col-md-6 col-sm-12 mb-2">
 		<div class="row mb-2">
-			<div class="col">
+			<div class="col-10">
 				<h4>Daftar Alat</h4>
 			</div>
-			<div class="col d-flex justify-content-end">
+			<div class="col-2 d-flex justify-content-end">
 				<a href="{{route('peserta.thrift', 'jual')}}" class="btn btn-sm btn-info">Jual</a>
 			</div>
 		</div>
@@ -62,12 +62,12 @@
 			</tbody>
 		</table>
 	</div>
-	<div class="col-3">
+	<div class="col-lg-3 col-md-6 col-sm-12 mb-2">
 		<div class="row mb-2">
-			<div class="col">
+			<div class="col-10">
 				<h4>Daftar Bahan</h4>
 			</div>
-			<div class="col d-flex justify-content-end">
+			<div class="col-2 d-flex justify-content-end">
 				<a href="{{route('peserta.thrift', 'jual')}}" class="btn btn-sm btn-info">Jual</a>
 			</div>
 		</div>
@@ -94,12 +94,12 @@
 			</tbody>
 		</table>
 	</div>
-	<div class="col-3">
+	<div class="col-lg-3 col-md-6 col-sm-12 mb-2">
 		<div class="row mb-2">
-			<div class="col">
+			<div class="col-10">
 				<h4>Daftar Produk</h4>
 			</div>
-			<div class="col d-flex justify-content-end">
+			<div class="col-2 d-flex justify-content-end">
 				<a href="{{route('peserta.bazaar', 'jual')}}" class="btn btn-sm btn-info">Jual</a>
 			</div>
 		</div>
@@ -126,7 +126,7 @@
 			</tbody>
 		</table>
 	</div>
-	<div class="col-3">
+	<div class="col-lg-3 col-md-6 col-sm-12 mb-2">
 		<div class="row mb-2">
 			<div class="col">
 				<h4>Daftar Bonus</h4>
