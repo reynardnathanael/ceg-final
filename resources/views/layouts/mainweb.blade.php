@@ -172,7 +172,7 @@ https://www.tooplate.com/view/2115-marvel
 								Peserta : {{Auth::user()->name}}
 							</div>
 							<div class="col">
-								Saldo : {{number_format(Auth::user()->saldo)}}
+								Gold : {{number_format(Auth::user()->saldo)}}
 							</div>
 							<div class="col">
 								Location : {{ucwords($location)}}
