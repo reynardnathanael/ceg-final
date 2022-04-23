@@ -19,6 +19,7 @@ use App\MinusRnd;
 use App\Setting;
 use App\User;
 use Carbon\Carbon;
+
 class PesertaController extends Controller
 {
 	public function index()
@@ -90,18 +91,17 @@ class PesertaController extends Controller
 	}
 
 	public function bazaar_post(Request $request)
-	{	
-		
+	{
+
 		$this->authorize('peserta');
 		if ($request->status == 'beli') {
 			$total = 0;
 			foreach ($request->arr_id as $key => $value) {
 				if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0) {
 					$barang = Barang::find($value);
-					if($request->diskon == "50"){
+					if ($request->diskon == "50") {
 						$total += ($barang->harga_beli * $request->arr_qty[$key]) * 0.5;
-					}
-					else{
+					} else {
 						$total += $barang->harga_beli * $request->arr_qty[$key];
 					}
 				}
@@ -270,7 +270,7 @@ class PesertaController extends Controller
 			$bulan_now = Bulan::where('jam_mulai', '<=', $now)->where('jam_selesai', '>=', $now)->first();
 			foreach ($request->arr_id as $key => $value) {
 				$data = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $value)->first();
-				if ($request->arr_qty[$key] <= $data->tdk_terpakai && $request->arr_qty[$key]%1 == 0) {
+				if ($request->arr_qty[$key] <= $data->tdk_terpakai && $request->arr_qty[$key] % 1 == 0) {
 					$barang = Barang::find($value);
 					$total += ($barang->harga_beli * 0.75) * $request->arr_qty[$key];
 				} else {
@@ -337,30 +337,29 @@ class PesertaController extends Controller
 		$pinjaman = HistoryBank::where('users_id', Auth::user()->id)->orderBy('transaksi_ke', 'asc')->groupBy('transaksi_ke')->select('transaksi_ke')->get();
 		$bukti_bayar = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', 1)->where('status', 'bayar')->sum('harga');
 		$pinjaman_terakhir = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', 1)->where('status', 'pinjam')->first();
-		if($pinjaman_terakhir != null){
-		    $pinjaman_terakhir = $pinjaman_terakhir->harga;
-    		$hutang = $pinjaman_terakhir - $bukti_bayar;
-    		$arr_hutang = array();
-    		for ($i = 1; $i <= 3; $i++) {
-    			$hist_pinjam = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', $i)->where('status', 'pinjam')->sum('harga');
-    			$hist_bayar = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', $i)->where('status', 'bayar')->sum('harga');
-    			$arr_hutang[$i] = $hist_pinjam - $hist_bayar;
-    		}
-    		$setting = Setting::where('nama', 'like', 'bank_max%')->orderBy('nama')->get();
-    
-    		return view('peserta.bank', compact('location', 'history', 'pinjaman', 'setting', 'arr_hutang', 'hutang'));
-		}
-		else{
-		    $hutang = 0;
-    		$arr_hutang = array();
-    		for ($i = 1; $i <= 3; $i++) {
-    			$hist_pinjam = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', $i)->where('status', 'pinjam')->sum('harga');
-    			$hist_bayar = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', $i)->where('status', 'bayar')->sum('harga');
-    			$arr_hutang[$i] = $hist_pinjam - $hist_bayar;
-    		}
-    		$setting = Setting::where('nama', 'like', 'bank_max%')->orderBy('nama')->get();
-    
-    		return view('peserta.bank', compact('location', 'history', 'pinjaman', 'setting', 'arr_hutang', 'hutang'));
+		if ($pinjaman_terakhir != null) {
+			$pinjaman_terakhir = $pinjaman_terakhir->harga;
+			$hutang = $pinjaman_terakhir - $bukti_bayar;
+			$arr_hutang = array();
+			for ($i = 1; $i <= 3; $i++) {
+				$hist_pinjam = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', $i)->where('status', 'pinjam')->sum('harga');
+				$hist_bayar = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', $i)->where('status', 'bayar')->sum('harga');
+				$arr_hutang[$i] = $hist_pinjam - $hist_bayar;
+			}
+			$setting = Setting::where('nama', 'like', 'bank_max%')->orderBy('nama')->get();
+
+			return view('peserta.bank', compact('location', 'history', 'pinjaman', 'setting', 'arr_hutang', 'hutang'));
+		} else {
+			$hutang = 0;
+			$arr_hutang = array();
+			for ($i = 1; $i <= 3; $i++) {
+				$hist_pinjam = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', $i)->where('status', 'pinjam')->sum('harga');
+				$hist_bayar = HistoryBank::where('users_id', Auth::user()->id)->where('transaksi_ke', $i)->where('status', 'bayar')->sum('harga');
+				$arr_hutang[$i] = $hist_pinjam - $hist_bayar;
+			}
+			$setting = Setting::where('nama', 'like', 'bank_max%')->orderBy('nama')->get();
+
+			return view('peserta.bank', compact('location', 'history', 'pinjaman', 'setting', 'arr_hutang', 'hutang'));
 		}
 	}
 
@@ -749,7 +748,7 @@ class PesertaController extends Controller
 		$this->authorize('peserta');
 		$location = 'flip-card';
 		$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 58)->first();
-		$barang = Barang::where('jenis', '<>', 'produk')->get();
+		$barang = Barang::where('jenis', '<>', 'produk')->where('jenis', '<>', 'bonus')->get();
 		return view('peserta.flip-card', compact('location', 'barang', 'kesempatan'));
 	}
 
@@ -772,7 +771,7 @@ class PesertaController extends Controller
 		$kesempatan->save();
 		return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil didapatkan ! Cek Inventori sekarang');
 	}
-	
+
 	public function flip_special()
 	{
 		$this->authorize('peserta');
@@ -804,9 +803,9 @@ class PesertaController extends Controller
 
 	public function redeemBonus($id_barang)
 	{
-		if($id_barang == 60){
+		if ($id_barang == 60) {
 			$gold = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 60)->first();
-			if($gold->tdk_terpakai > 0){
+			if ($gold->tdk_terpakai > 0) {
 				$gold->tdk_terpakai -= 1;
 				$gold->save();
 				$user = User::find(Auth::user()->id);
@@ -814,10 +813,9 @@ class PesertaController extends Controller
 				$user->save();
 				return redirect(route('peserta.inventory'))->with('success', 'Gold berhasil didapatkan !');
 			}
-		}
-		else if($id_barang == 61){
+		} else if ($id_barang == 61) {
 			$gold = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 61)->first();
-			if($gold->tdk_terpakai > 0){
+			if ($gold->tdk_terpakai > 0) {
 				$gold->tdk_terpakai -= 1;
 				$gold->save();
 				$user = User::find(Auth::user()->id);
@@ -825,10 +823,9 @@ class PesertaController extends Controller
 				$user->save();
 				return redirect(route('peserta.inventory'))->with('success', 'Gold berhasil didapatkan !');
 			}
-		}
-		else if($id_barang == 62){
+		} else if ($id_barang == 62) {
 			$diskon = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 62)->first();
-			if($diskon->tdk_terpakai > 0){
+			if ($diskon->tdk_terpakai > 0) {
 				$diskon->tdk_terpakai -= 1;
 				$diskon->save();
 				$location = 'bazaar';
@@ -836,21 +833,59 @@ class PesertaController extends Controller
 				$barang = Barang::where('jenis', '<>', 'produk')->get();
 				return redirect(route('peserta.bazaar', compact('location', 'barang', 'status')))->with('diskon', 'Berhasil mendapatkan diskon 50% !');
 			}
-			
-		}
-		else if($id_barang == 63){
+		} else if ($id_barang == 63) {
 			$free_spv = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 63)->first();
-			if($free_spv->tdk_terpakai > 0){
+			if ($free_spv->tdk_terpakai > 0) {
 				$free_spv->tdk_terpakai -= 1;
-			$free_spv->save();
-			$time = Carbon::now();
-			return redirect(route('peserta.inventory'))->with('success', 'Free konsultasi supervisor didapatkan ! Tunjukkan notifikasi ini ke supervisor ! Waktu redeem : '. $time);
+				$free_spv->save();
+				$time = Carbon::now();
+				return redirect(route('peserta.inventory'))->with('success', 'Free konsultasi supervisor didapatkan ! Tunjukkan notifikasi ini ke supervisor ! Waktu redeem : ' . $time);
 			}
-
-			
 		}
 
 		return redirect(route('peserta.inventory'))->with('error', 'Tidak bisa redeem bonus!');
-		
+	}
+
+	public function gathertown()
+	{
+		$location = "gathertown";
+		$tipe = "netral";
+
+		$this->authorize('peserta');
+		$location = 'gathertown';
+		$kesempatanKalah = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 58)->first();
+		$kesempatanMenang = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 65)->first();
+		$barang = Barang::where('jenis', '<>', 'produk')->where('jenis', '<>', 'bonus')->orderBy('jenis')->orderBy('nama')->get();
+
+		if ($kesempatanKalah != null) {
+			if ($kesempatanKalah->tdk_terpakai >= 1)
+				$tipe = "kalah";
+			else if ($kesempatanMenang != null) {
+				if ($kesempatanMenang->tdk_terpakai >= 1)
+					$tipe = "menang";
+			}
+		}
+
+		return view('peserta.gathertown', compact('location', 'tipe', 'barang'));
+	}
+
+	public function gathertown_post(Request $request)
+	{
+		$this->authorize('peserta');
+		$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $request->barang_id)->first();
+		if ($old != null) {
+			$old->tdk_terpakai += 1;
+			$old->save();
+		} else {
+			$new = new Inventoris;
+			$new->users_id = Auth::user()->id;
+			$new->barang_id = $request->barang_id;
+			$new->tdk_terpakai = 1;
+			$new->save();
+		}
+		$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 65)->first();
+		$kesempatan->tdk_terpakai -= 1;
+		$kesempatan->save();
+		return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil didapatkan ! Cek Inventori sekarang');
 	}
 }

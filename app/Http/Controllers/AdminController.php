@@ -550,20 +550,20 @@ class AdminController extends Controller
 	public function update_gathertown_flipcard(Request $request){
 		$this->authorize('admin');
 	
-		$kesempatan = Inventoris::where('users_id', $request->tim)->where('barang_id', 31)->first();
+		$kesempatan = Inventoris::where('users_id', $request->tim)->where('barang_id', 58)->first();
 		if ($kesempatan != null) {
 			$kesempatan->tdk_terpakai += 1;
 			$kesempatan->save();
 		} else {
 			$new = new Inventoris;
 			$new->users_id = $request->tim;
-			$new->barang_id = 31;
+			$new->barang_id = 58;
 			$new->tdk_terpakai = 1;
 			$new->terpakai = 0;
 			$new->save();
 		}
 		
-		$kesempatan = Inventoris::where('users_id', $request->tim)->where('barang_id', 31)->first();
+		$kesempatan = Inventoris::where('users_id', $request->tim)->where('barang_id', 58)->first();
 		return redirect()->back()->with('success', 'Kesempatan flipcard berhasil ditambahkan !');
 	}
 

@@ -101,15 +101,17 @@ Route::middleware(['auth'])->group(function () {
 				Route::post('/bazaar/getPrice', 'PesertaController@bazaar_getPrice')->name('bazaar.getPrice');
 
 				Route::post('/bonus/redeem/{id_barang}', 'PesertaController@redeemBonus')->name('bonus.redeem');
-				
-				Route::group(['middleware' => 'prevent-back-history'],function(){
+
+				Route::group(['middleware' => 'prevent-back-history'], function () {
 					Auth::routes();
 					Route::get('/flip-card', 'PesertaController@flip')->name('flip-card');
 					Route::post('/flip-card/submit/{var?}', 'PesertaController@flip_post')->name('flip-card.post');
 					Route::get('/flip-card-special', 'PesertaController@flip_special')->name('flip-card-special');
 					Route::post('/flip-card-special/submit/{var?}', 'PesertaController@flip_post_special')->name('flip-card-special.post');
+					Route::get('/gathertown', 'PesertaController@gathertown')->name('gathertown');
+					Route::post('/gathertown/submit/{var?}', 'PesertaController@gathertown_post')->name('gathertown.post');
 				});
-				
+
 				Route::get('/bank', 'PesertaController@bank')->name('bank');
 				Route::post('/bank/post', 'PesertaController@bank_post')->name('bank.post');
 
@@ -121,7 +123,7 @@ Route::middleware(['auth'])->group(function () {
 				Route::get('/supervisor', 'PesertaController@supervisor')->name('supervisor');
 
 				Route::get('/factory', 'PesertaController@factory')->name('factory');
-				Route::post('/factory/make-product','PesertaController@make_product')->name('factory.make-product');
+				Route::post('/factory/make-product', 'PesertaController@make_product')->name('factory.make-product');
 			} else {
 				Route::get('/inventory', function () {
 					return redirect(route('peserta.home'));

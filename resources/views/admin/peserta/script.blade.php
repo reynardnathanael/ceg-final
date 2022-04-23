@@ -2,20 +2,7 @@
 	function viewAjax(tipe, id_tim)
 	{
 		if (tipe == 'history_grocery') {
-			$.ajax({
-				type:'POST',
-				url:'{{route("admin.peserta.view.history_grocery")}}',
-				data:{'_token':'<?php echo csrf_token() ?>',
-					'id_tim':id_tim
-					},
-				success: function(data){
-					$('#isiModalView').html("");
-					$('#isiModalView').html(data.msg);
-				},
-				error:function(x){
-					console.log(x);
-				},
-			});
+			
 		} else if(tipe == 'history_bank') {
 			$.ajax({
 				type:'POST',
