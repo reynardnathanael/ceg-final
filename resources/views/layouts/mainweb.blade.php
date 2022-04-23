@@ -47,6 +47,13 @@
 			width: 100%;
 		}
 
+		@media (max-width: 911px) {
+			.season {
+				width: 100px;
+				height: 100px;
+			}
+		}
+
 		@media (max-width: 768px) {
 			.season {
 				width: 80px;
@@ -54,10 +61,11 @@
 			}
 		}
 
-		@media (max-width: 400px) {
+		@media (max-width: 550px) {
 			.season {
 				width: 50px;
 				height: 50px;
+				border-radius: 50px;
 			}
 		}
     </style>
