@@ -28,6 +28,38 @@
             z-index: -2;
             overflow: hidden;
         }
+
+		.season {
+			width: 125px;
+			height: 125px;
+			background-color: white;
+			box-shadow: 5px 5px 15px rgba(0, 0, 0, .2);
+			position: fixed;
+			bottom: 25px;
+			right: 25px;
+			border-radius: 20px;
+			display: flex;
+			align-items: center;
+			z-index: 10;
+		}
+
+		.season img {
+			width: 100%;
+		}
+
+		@media (max-width: 768px) {
+			.season {
+				width: 80px;
+				height: 80px;
+			}
+		}
+
+		@media (max-width: 400px) {
+			.season {
+				width: 50px;
+				height: 50px;
+			}
+		}
     </style>
 
 	@yield('style')
@@ -131,6 +163,17 @@ https://www.tooplate.com/view/2115-marvel
 	<br>
 
 	<div id="particles-js"></div>
+	<div class="season">
+		@if ($currMonth->nama == "Spring")
+			<img src="mainweb/images/icon final/Spring-01.png" alt="Summer">
+		@elseif ($currMonth->nama == "Summer")
+		<img src="mainweb/images/icon final/Summer-01.png" alt="Summer">
+		@elseif ($currMonth->nama == "Autumn")
+		<img src="mainweb/images/icon final/Autumn-01.png" alt="Summer">
+		@elseif ($currMonth->nama == "Winter")
+		<img src="mainweb/images/icon final/Winter-01.png" alt="Summer">
+		@endif
+	</div>
 	<div class="container mt-5">
 		@guest
 			@yield('content')

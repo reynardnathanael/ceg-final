@@ -854,7 +854,7 @@ class PesertaController extends Controller
 	{
 		$this->authorize('peserta');
 		$location = "gathertown";
-		$tipe = "netral";
+		$tipe = "link";
 		$kesempatan = 0;
 
 		// flipcard
