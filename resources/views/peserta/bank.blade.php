@@ -52,7 +52,7 @@
 							<td>{{$item->bulan->nama}} - {{date('H:i:s', strtotime($item->created_at))}}</td>
 							<td>{{$item->status}}</td>
 							@if ($item->status == 'pinjam')
-								<td style="color: greenyellow">+ {{number_format($item->harga)}}</td>
+								<td style="color: #01934c">+ {{number_format($item->harga)}}</td>
 							@else
 								<td style="color: red">- {{number_format($item->harga)}}</td>
 							@endif
@@ -67,14 +67,14 @@
 	</div>
 	@for ($i = 1; $i <= 2; $i++)
 	<div class="col-4 my-3 mb-2 text-center">
-		<h5>Hutang ke-{{$i}} : <font class="text-white">{{number_format($arr_hutang[$i])}}</font></h5>
+		<h5>Hutang ke-{{$i}} : {{number_format($arr_hutang[$i])}}</h5>
 	</div>
 	@endfor
 	@if (count($pinjaman) < 3)
 		<div class="col-6">
 			<form action="{{route('peserta.bank.post')}}" method="post" class="contact-form">
 				@csrf
-				<label for=""><h5>Pinjam Saldo</h5></label>
+				<label for=""><h5>Pinjam Gold</h5></label>
 				<input type="number" class="form-control" name="saldo" min="1"
 				@if (count($pinjaman) < 1)
 					max="{{$setting[0]->value}}"
