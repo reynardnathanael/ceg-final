@@ -101,7 +101,7 @@
 
         $('body').on('click', '.flipcard', function(){
             const cardName = "Halo"
-            $('.flipcard').attr('disabled', true);
+            $('.flipcard').not(this).attr('disabled', true);
             $(this).removeClass('covered');
             $(this).addClass('flipped');
             $(this).html(cardName);

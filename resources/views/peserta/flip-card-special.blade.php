@@ -52,9 +52,9 @@
             @endforeach
         @endforeach
         <h3 class="timer" style="white-space: nowrap; display:inline-block"> <span class="min"></span>:<span class="sec"></span></h3>
-        <form id="myForm" action="{{ route('peserta.flip-card-special.post', $var) }}" method="POST">
+        {{-- <form id="myForm" action="{{ route('peserta.flip-card-special.post', $var) }}" method="POST">
             @csrf
-        </form>
+        </form> --}}
         {{-- @for ($i = 1; $i < 5; $i++)
             @foreach ($barang as $item)
                 @if ($item->id == $var)
@@ -108,7 +108,7 @@
 
         $('body').on('click', '.flipcard', function(){
             const cardName = "Halo"
-            $('.flipcard').attr('disabled', true);
+            $('.flipcard').not(this).attr('disabled', true);
             $(this).removeClass('covered');
             $(this).addClass('flipped');
             $(this).html(cardName);
