@@ -57,7 +57,7 @@
             @csrf
             <select name="barang_id" id="">
                 @foreach ($barang as $item)
-                <option value="{{$item->id}}">{{Str::title($item->jenis)}} - {{$item->nama}}</option>
+                <option value="{{$item->id}}">{{Str::title($item->jenis)}} - {{Str::title($item->nama)}}</option>
                 @endforeach
             </select>
             <button id="" style="" type="submit">Pilih Item</button>
