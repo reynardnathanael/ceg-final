@@ -194,7 +194,7 @@ https://www.tooplate.com/view/2115-marvel
                <div class="row">
                     <div class="col-lg-12 col-12">                                
                         <p class="copyright-text text-center">Copyright &copy; 2020 CEG UBAYA 2022 Committee . All rights reserved</p>
-                        <p class="copyright-text text-center">Developed by <a rel="nofollow" href="javascript:void(0)" class="copyright">CEG 2022 Information System</a></p>
+                        <p class="copyright-text text-center">Developed by <a rel="nofollow" href="/" class="copyright">CEG 2022 Information System</a></p>
                     </div>
                </div>
           </div>
