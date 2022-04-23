@@ -27,6 +27,7 @@
             color: #01934c;
             font-weight: bold;
             font-size: 1.2em;
+            border-radius: 5px;
         }
 
         .item-button {
@@ -35,6 +36,7 @@
             border: none;
             color: #dcffe4;
             box-shadow: 3px 3px 10px rgba(0, 0, 0, .2);
+            border-radius: 5px;
         }
 
         .item-button:hover {
