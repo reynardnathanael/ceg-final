@@ -1,6 +1,25 @@
 @extends('layouts.mainweb')
 
 @section('style')
+    <style>
+        .flipcard {
+            height: 8cm; 
+            width:5cm; 
+            margin:1cm;
+            background-color: transparent;
+        }
+
+        .covered {
+            background-image: url('/mainweb/images/FlipCard/Cover 3.jpg');
+            background-size: cover;
+        }
+
+        .flipped {
+            /* background-image: url('/mainweb/images/FlipCard/tryCard.png');
+            background-size: cover; */
+            background-color:aquamarine;
+        }
+    </style>
 @endsection
 
 @section('content')
@@ -21,7 +40,7 @@
                 
                     <form action="{{ route('peserta.flip-card.post', $var) }}" method="POST" style="white-space: nowrap; display:inline-block">
                         @csrf
-                        <button id="btnClick" onclick="click()" style="height: 8cm; width:5cm; margin:1cm" value="{{$item->id}}" type="submit"></button>
+                        <button id="btnClick" onclick="click()" class="flipcard covered" value="{{$item->id}}" type="submit"></button>
                     </form>
                 @endif
             @endforeach
@@ -79,6 +98,13 @@
 
         function click() {
             $(this).text("TES");
-        }
+        } 
+
+        $('body').on('click', '.flipcard', function(){
+            const cardName = $(this).attr('cardName');
+            $(this).removeClass('covered');
+            $(this).addClass('flipped');
+            $(this).html(cardName);
+        });
     </script>
 @endsection
