@@ -4,20 +4,19 @@
     <style>
         .flipcard {
             height: 8cm; 
-            width:5cm; 
-            margin:1cm;
+            width: 5cm; 
+            margin: 1cm;
             background-color: transparent;
         }
 
         .covered {
-            background-image: url('/mainweb/images/FlipCard/Cover 1.jpg');
+            background-image: url('/mainweb/images/FlipCard/Flip Card 1 Cover.jpg');
             background-size: cover;
         }
 
         .flipped {
-            /* background-image: url('/mainweb/images/FlipCard/tryCard.png');
-            background-size: cover; */
-            background-color:aquamarine;
+            background-image: url('/mainweb/images/FlipCard/Flip Card 1.jpg');
+            background-size: cover;
         }
     </style>
 @endsection
@@ -39,6 +38,7 @@
         @php
             $arr = array(60,61,62,63);
             shuffle($arr);
+            $var = rand(60, 63);
         @endphp
         
         @foreach ($arr as $angka)
@@ -52,9 +52,9 @@
             @endforeach
         @endforeach
         <h3 class="timer" style="white-space: nowrap; display:inline-block"> <span class="min"></span>:<span class="sec"></span></h3>
-        {{-- <form id="myForm" action="{{ route('peserta.flip-card-special.post', $var) }}" method="POST">
+        <form id="myForm" action="{{ route('peserta.flip-card-special.post', $var) }}" method="POST">
             @csrf
-        </form> --}}
+        </form>
         {{-- @for ($i = 1; $i < 5; $i++)
             @foreach ($barang as $item)
                 @if ($item->id == $var)

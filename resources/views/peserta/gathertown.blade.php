@@ -10,14 +10,13 @@
         }
 
         .covered {
-            background-image: url('/mainweb/images/FlipCard/Cover 3.jpg');
+            background-image: url('/mainweb/images/FlipCard/Flip Card 2 Cover.jpg');
             background-size: cover;
         }
 
         .flipped {
-            /* background-image: url('/mainweb/images/FlipCard/tryCard.png');
-            background-size: cover; */
-            background-color:aquamarine;
+            background-image: url('/mainweb/images/FlipCard/Flip Card 2.jpg');
+            background-size: cover;
         }
     </style>
 @endsection
