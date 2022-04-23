@@ -101,7 +101,7 @@
         } 
 
         $('body').on('click', '.flipcard', function(){
-            const cardName = $(this).attr('cardName');
+            const cardName = "";
             $(this).removeClass('covered');
             $(this).addClass('flipped');
             $(this).html(cardName);

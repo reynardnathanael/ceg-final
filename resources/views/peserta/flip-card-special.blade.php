@@ -20,8 +20,6 @@
         @php
             $arr = array(60,61,62,63);
             shuffle($arr);
-
-            $var = mt_rand(60, 64);
         @endphp
         
         @foreach ($arr as $angka)
