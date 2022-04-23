@@ -121,7 +121,12 @@
 @elseif($tipe == "link")
     {{-- LINK GATHER TOWN --}}
 @else
-    {{-- sesi gathertown belum mulai --}}
+    <br>
+    <br>
+    <br>
+    <div class="row">    
+        <div class="col-12 text-center"><h1>Sesi Gathertown belum dibuka</h1></div>
+    </div>
 @endif
     
     

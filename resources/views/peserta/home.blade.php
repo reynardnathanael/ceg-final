@@ -46,7 +46,7 @@
                                     <h4>Jadwal Pergantian Season</h4>
                                 </th>
                             </tr>
-                            <tr class="text-center" style="color: #01934c">
+                            <tr class="text-center">
                                 <th>No.</th>
                                 <th>Nama Season</th>
                                 <th>Jam Mulai</th>
@@ -56,7 +56,7 @@
                         <tbody>
                             @foreach ($bulan as $item)
                                 <tr class="text-center"
-                                    @if (date('H:i:s') > $item->jam_mulai && date('H:i:s') < $item->jam_selesai) style="background-color: #8fe3ae; color:#000" @endif>
+                                    @if (date('H:i:s') > $item->jam_mulai && date('H:i:s') < $item->jam_selesai) style="background-color: #1ec27a; color:#000" @endif>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->nama }}</td>
                                     <td>{{ $item->jam_mulai }}</td>
@@ -67,12 +67,12 @@
                     </table>
                 </div>
                 {{-- <button type="button" class="btn btn-primary col-my-3" data-toggle="modal" data-target="#exampleModal" style="background-color: #28a745"> --}}
-                <button class="btn btn-primary col-my-3" style="background-color: #28a745">
-                    <a href="" style="color: #b8ffc9 !important">
-                        Link Zoom Section
-                    </a>
+                <!--<button class="btn btn-primary col-my-3" style="background-color: #28a745">-->
+                <!--    <a href="https://ubaya-ac-id.zoom.us/j/94172484541?pwd=dDdtQ3ZubzY4THdhS2VubkJkZC90QT09">-->
+                <!--        Link Zoom Section-->
+                <!--    </a>-->
                     
-                </button>
+                <!--</button>-->
                     
                 
                 <!-- Modal -->
@@ -99,10 +99,19 @@
         @endif
         @if ($bulan_now != null)
             <div class="col-12 my-5 text-center">
-                <h4>Modul Final : <br><a target="_blank" rel="noopener" href="{{ $modul->value }}">Klik aku!</a></h4>
+                <h4>Link Zoom : <br><a target="_blank" href="https://ubaya-ac-id.zoom.us/j/94172484541?pwd=dDdtQ3ZubzY4THdhS2VubkJkZC90QT09">Zoom</a></h4>
                 <br>
-                <h4>Link Google Drive Pengumpulan Flowsheet :<br><a rel="noopener" target="_blank"
-                        href="{{ Auth::user()->gdrive }}">{{ Auth::user()->gdrive }}</a></h4>
+                
+                <h4>Modul Final : <br><a target="_blank" href="{{ $modul->value }}">Modul</a></h4>
+                <br>
+                
+                <h4>Link Flowsheet Rumpang :<br><a rel="noopener" target="_blank"
+                        href="https://tinyurl.com/FlowsheetRumpang">Flowsheet Rumpang</a></h4><br>
+                        
+                <h4>Link Google Form pegumpulan Flowsheet dan PPT :<br><a rel="noopener" target="_blank"
+                        href="https://tinyurl.com/PengumpulanFlowsheetSimul3">Pengumpulan Flowsheet dan PPT</a></h4><br>
+                <h4>Link Stencils :<br><a rel="noopener" target="_blank"
+                href="https://tinyurl.com/STENCILSCEG2022">Stencils</a></h4>
                 <br>
                 {{-- <h4>Link Stencils :<br><a target="_blank" href="{{$stencil->value}}">{{$stencil->value}}</a></h4> --}}
             </div>

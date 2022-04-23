@@ -853,7 +853,7 @@ class PesertaController extends Controller
 	public function gathertown()
 	{
 		$this->authorize('peserta');
-		$location = "Gathertown";
+		$location = "gathertown";
 		$tipe = "netral";
 		$kesempatan = 0;
 
