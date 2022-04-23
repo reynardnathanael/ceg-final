@@ -755,7 +755,7 @@ class PesertaController extends Controller
 	public function flip_post($var)
 	{
 		$this->authorize('peserta');
-		$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $var)->first(); 
+		$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $var)->first();
 		$barang = Barang::where('id', $var)->first();
 		$nama_barang = $barang->nama;
 		if ($old != null) {
@@ -771,7 +771,7 @@ class PesertaController extends Controller
 		$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 58)->first();
 		$kesempatan->tdk_terpakai -= 1;
 		$kesempatan->save();
-		return redirect(route('peserta.inventory'))->with('success', $nama_barang.' berhasil didapatkan ! Cek Inventori sekarang');
+		return redirect(route('peserta.inventory'))->with('success', $nama_barang . ' berhasil didapatkan ! Cek Inventori sekarang');
 	}
 
 	public function flip_special()
@@ -802,7 +802,7 @@ class PesertaController extends Controller
 		$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 59)->first();
 		$kesempatan->tdk_terpakai -= 1;
 		$kesempatan->save();
-		return redirect(route('peserta.inventory'))->with('success', $nama_barang.' berhasil didapatkan ! Cek Inventori sekarang');
+		return redirect(route('peserta.inventory'))->with('success', $nama_barang . ' berhasil didapatkan ! Cek Inventori sekarang');
 	}
 
 	public function redeemBonus($id_barang)
@@ -876,6 +876,7 @@ class PesertaController extends Controller
 	public function gathertown_post(Request $request)
 	{
 		$this->authorize('peserta');
+		$nama_barang = Barang::where('id', $request->barang_id)->first()->nama;
 		$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $request->barang_id)->first();
 		if ($old != null) {
 			$old->tdk_terpakai += 1;
@@ -890,6 +891,6 @@ class PesertaController extends Controller
 		$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 65)->first();
 		$kesempatan->tdk_terpakai -= 1;
 		$kesempatan->save();
-		return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil didapatkan ! Cek Inventori sekarang');
+		return redirect(route('peserta.inventory'))->with('success', $nama_barang . ' berhasil didapatkan ! Cek Inventori sekarang');
 	}
 }
