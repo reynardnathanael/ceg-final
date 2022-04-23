@@ -18,6 +18,28 @@
             background-image: url('/mainweb/images/FlipCard/Flip Card 2.jpg');
             background-size: cover;
         }
+
+        .item-select{
+            background-color: transparent;
+            border: 3px solid #01934c;
+            height: 50px;
+            padding: 5px;
+            color: #01934c;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .item-button {
+            background-color: #01934c;
+            width: 15%;
+            border: none;
+            color: #dcffe4;
+            box-shadow: 3px 3px 10px rgba(0, 0, 0, .2);
+        }
+
+        .item-button:hover {
+            background-color: #016635;
+        }
     </style>
 @endsection
 
@@ -51,15 +73,15 @@
     </div>
 @elseif($tipe == "menang")
     <div class="container">
-        <form action="{{ route('peserta.gathertown.post') }}" method="POST" style="white-space: nowrap; display:inline-block">
+        <form action="{{ route('peserta.gathertown.post') }}" method="POST" style="white-space: nowrap; display:flex; justify-content: space-between;">
             {{-- <input type="hidden" name="tipe" value="menang"> --}}
             @csrf
-            <select name="barang_id" id="">
+            <select name="barang_id" class="item-select" id="" style="margin-right: 10px; width: 90%">
                 @foreach ($barang as $item)
                 <option value="{{$item->id}}">{{Str::title($item->jenis)}} - {{Str::title($item->nama)}}</option>
                 @endforeach
             </select>
-            <button id="" style="" type="submit">Pilih Item</button>
+            <button id="" style="" class="item-button" type="submit">Pilih Item</button>
         </form>
     </div>
 @else
