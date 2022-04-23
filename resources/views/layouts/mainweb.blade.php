@@ -166,13 +166,13 @@ https://www.tooplate.com/view/2115-marvel
 	@if (Auth::check())
 		<div class="season">
 		@if ($currMonth->nama == "Spring" )
-			<img src="mainweb/images/icon final/Spring-01.png" alt="Summer">
+			<img src="../mainweb/images/icon final/Spring-01.png" alt="Summer">
 		@elseif ($currMonth->nama == "Summer")
-		<img src="mainweb/images/icon final/Summer-01.png" alt="Summer">
+		<img src="../mainweb/images/icon final/Summer-01.png" alt="Summer">
 		@elseif ($currMonth->nama == "Autumn")
-		<img src="mainweb/images/icon final/Autumn-01.png" alt="Summer">
+		<img src="../mainweb/images/icon final/Autumn-01.png" alt="Summer">
 		@elseif ($currMonth->nama == "Winter")
-		<img src="mainweb/images/icon final/Winter-01.png" alt="Summer">
+		<img src="../mainweb/images/icon final/Winter-01.png" alt="Summer">
 		@endif
 	</div>
 	@endif
