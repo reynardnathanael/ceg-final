@@ -787,6 +787,8 @@ class PesertaController extends Controller
 	{
 		$this->authorize('peserta');
 		$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $var)->first();
+		$barang = Barang::where('id', $var)->first();
+		$nama_barang = $barang->nama;
 		if ($old != null) {
 			$old->tdk_terpakai += 1;
 			$old->save();
@@ -800,7 +802,7 @@ class PesertaController extends Controller
 		$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 59)->first();
 		$kesempatan->tdk_terpakai -= 1;
 		$kesempatan->save();
-		return redirect(route('peserta.inventory'))->with('success', 'Barang berhasil didapatkan ! Cek Inventori sekarang');
+		return redirect(route('peserta.inventory'))->with('success', $nama_barang.' berhasil didapatkan ! Cek Inventori sekarang');
 	}
 
 	public function redeemBonus($id_barang)
