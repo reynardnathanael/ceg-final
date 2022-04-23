@@ -97,12 +97,12 @@ https://www.tooplate.com/view/2115-marvel
 								<li class="nav-item">
 									<a href="{{route('peserta.gathertown')}}" class="nav-link"><span data-hover="Gathertown" @if($location == 'gathertown') style="color: #01934c;" @endif>Gathertown</span></a>
 								</li>
-								<li class="nav-item">
+								{{-- <li class="nav-item">
 									<a href="{{route('peserta.flip-card')}}" class="nav-link"><span data-hover="Flip Card" @if($location == 'flip-card') style="color: #01934c;" @endif>Flip Card</span></a>
-								</li>
-								<li class="nav-item">
+								</li> --}}
+								{{-- <li class="nav-item">
 									<a href="{{route('peserta.flip-card-special')}}" class="nav-link"><span data-hover="Special Card" @if($location == 'flip-card-special') style="color: #01934c;" @endif>Special Card</span></a>
-								</li>
+								</li> --}}
 								
 							@endif
 						@endif

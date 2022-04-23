@@ -46,13 +46,13 @@
 @endsection
 
 @section('content')
-@if($tipe == "kalah") 
-    {{-- <div class="row">
-        <div class="col-12 text-center"><h5 style="text-center">Kesempatan bermain flipcard : {{$kesempatan->tdk_terpakai}}</h5></div>
-    </div> --}}
-    
+@if($tipe == "kalah")
+    @if($kesempatan != null) 
+        <div class="row">
+            <div class="col-12 text-center"><h5 style="text-center">Flipcard tersisa : {{$kesempatan->tdk_terpakai}}</h5></div>
+        </div>
+    @endif
     <div class="container">
-        
         @for ($i = 1; $i < 5; $i++)
             @php
                 $var = rand(32, 56)
@@ -74,9 +74,13 @@
         </form>
     </div>
 @elseif($tipe == "menang")
+    @if($kesempatan != null) 
+        <div class="row">
+            <div class="col-12 text-center"><h5 style="text-center">Pilih Item tersisa : {{$kesempatan->tdk_terpakai}}</h5></div>
+        </div>
+    @endif
     <div class="container">
         <form action="{{ route('peserta.gathertown.post') }}" method="POST" style="white-space: nowrap; display:flex; justify-content: space-between;">
-            {{-- <input type="hidden" name="tipe" value="menang"> --}}
             @csrf
             <select name="barang_id" class="item-select" id="" style="margin-right: 10px; width: 90%">
                 @foreach ($barang as $item)
@@ -86,10 +90,38 @@
             <button id="" style="" class="item-button" type="submit">Pilih Item</button>
         </form>
     </div>
-@else
+@elseif($tipe == "special")
+    @if($kesempatan != null) 
+        <div class="row">
+            <div class="col-12 text-center"><h5 style="text-center">Flipcard Special tersisa : {{$kesempatan->tdk_terpakai}}</h5></div>
+        </div>
+    @endif
     <div class="container">
-
+        @php
+            $arr = array(60,61,62,63);
+            shuffle($arr);
+            $var = rand(60, 63);
+        @endphp
+        
+        @foreach ($arr as $angka)
+            @foreach ($barang as $item)
+                @if ($item->id == $angka)
+                    <form action="{{ route('peserta.flip-card-special.post', $angka) }}" method="POST" style="white-space: nowrap; display:inline-block">
+                        @csrf
+                        <button id="btnClick" onclick="click()" class="flipcard covered" value="{{$item->id}}" type="submit">&nbsp;</button>
+                    </form>
+                @endif
+            @endforeach
+        @endforeach
+        <h3 class="timer" style="white-space: nowrap; display:inline-block"> <span class="min"></span>:<span class="sec"></span></h3>
+        <form id="myForm" action="{{ route('peserta.flip-card-special.post', $var) }}" method="POST">
+            @csrf
+        </form>
     </div>
+@elseif($tipe == "link")
+    {{-- LINK GATHER TOWN --}}
+@else
+    {{-- sesi gathertown belum mulai --}}
 @endif
     
     
@@ -122,12 +154,29 @@
             $(this).text("TES");
         } 
 
-        $('body').on('click', '.flipcard', function(){
-            const cardName = "Halo"
+        $('body').on('click', '.flipcard', function(e){
+            // e.preventDefault();
+            // id = $(this).val();
+            // alert(id);
+            // $.ajax({
+            //     method: 'post',
+            //     url: `{{ route('peserta.gathertown.get') }}`,
+            //     data: {
+            //         id: id,
+            //         _token: "{{ csrf_token() }}"
+            //     },
+            //     dataType: 'json',
+            //     success: function (data) {
+            //         alert(data);
+            //         $(this).html(data);
+            //     }
+            // })
+            // $(this).parents().filter("form").submit()
+            // $(this).removeClass('covered');
+            // $(this).addClass('flipped');
             $('.flipcard').not(this).attr('disabled', true);
             $(this).removeClass('covered');
             $(this).addClass('flipped');
-            $(this).html(cardName);
         });
     </script>
 @endsection

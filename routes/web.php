@@ -105,11 +105,12 @@ Route::middleware(['auth'])->group(function () {
 
 				Route::group(['middleware' => 'prevent-back-history'], function () {
 					Auth::routes();
-					Route::get('/flip-card', 'PesertaController@flip')->name('flip-card');
+					// Route::get('/flip-card', 'PesertaController@flip')->name('flip-card');
 					Route::post('/flip-card/submit/{var?}', 'PesertaController@flip_post')->name('flip-card.post');
-					Route::get('/flip-card-special', 'PesertaController@flip_special')->name('flip-card-special');
+					// Route::get('/flip-card-special', 'PesertaController@flip_special')->name('flip-card-special');
 					Route::post('/flip-card-special/submit/{var?}', 'PesertaController@flip_post_special')->name('flip-card-special.post');
 					Route::get('/gathertown', 'PesertaController@gathertown')->name('gathertown');
+					Route::get('/gathertown/get', 'PesertaController@gathertown_get')->name('gathertown.get');
 					Route::post('/gathertown/submit/{var?}', 'PesertaController@gathertown_post')->name('gathertown.post');
 				});
 

@@ -852,25 +852,43 @@ class PesertaController extends Controller
 
 	public function gathertown()
 	{
-		$location = "gathertown";
-		$tipe = "netral";
-
 		$this->authorize('peserta');
-		$location = 'gathertown';
+		$location = "Gathertown";
+		$tipe = "netral";
+		$kesempatan = 0;
+
+		// flipcard
 		$kesempatanKalah = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 58)->first();
 		$kesempatanMenang = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 65)->first();
+		$special = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 59)->first();
 		$barang = Barang::where('jenis', '<>', 'produk')->where('jenis', '<>', 'bonus')->orderBy('jenis')->orderBy('nama')->get();
 
-		if ($kesempatanKalah != null) {
-			if ($kesempatanKalah->tdk_terpakai >= 1)
-				$tipe = "kalah";
-			else if ($kesempatanMenang != null) {
-				if ($kesempatanMenang->tdk_terpakai >= 1)
-					$tipe = "menang";
-			}
+		if ($kesempatanKalah != null && $kesempatanKalah->tdk_terpakai >= 1) {
+			$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 58)->first();
+			$tipe = "kalah";
+			// $location = "Gathertown - Flipcard";
+		} else if ($kesempatanMenang != null && $kesempatanMenang->tdk_terpakai >= 1) {
+			$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 65)->first();
+			$tipe = "menang";
+			// $location = "Gathertown - Pilih Item";
+		} else if ($special != null && $special->tdk_terpakai >= 1) {
+			$kesempatan = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', 59)->first();
+			$tipe = "special";
+			// $location = "Gathertown - Flipcard Special";
+			$barang = Barang::where('jenis', '=', 'bonus')->get();
 		}
+		return view('peserta.gathertown', compact('location', 'tipe', 'barang', 'kesempatan'));
+	}
 
-		return view('peserta.gathertown', compact('location', 'tipe', 'barang'));
+	public function gathertown_get(Request $request)
+	{
+		$this->authorize('peserta');
+		dd($request);
+		$nama = Barang::where('id', $request->id)->first()->nama;
+		return response()->json(
+			view('peserta.gathertown', compact('nama'))->render(),
+			200
+		);
 	}
 
 	public function gathertown_post(Request $request)
