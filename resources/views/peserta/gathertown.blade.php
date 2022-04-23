@@ -37,10 +37,9 @@
             
             @foreach ($barang as $item)
                 @if ($item->id == $var)
-                
                     <form action="{{ route('peserta.flip-card.post', $var) }}" method="POST" style="white-space: nowrap; display:inline-block">
                         @csrf
-                        <button id="btnClick" onclick="click()" class="flipcard covered" value="{{$item->id}}" type="submit"></button>
+                        <button id="btnClick" onclick="click()" class="flipcard covered" value="{{$item->id}}" type="submit">&nbsp;</button>
                     </form>
                 @endif
             @endforeach
@@ -101,7 +100,8 @@
         } 
 
         $('body').on('click', '.flipcard', function(){
-            const cardName = "";
+            const cardName = "Halo"
+            $('.flipcard').attr('disabled', true);
             $(this).removeClass('covered');
             $(this).addClass('flipped');
             $(this).html(cardName);
