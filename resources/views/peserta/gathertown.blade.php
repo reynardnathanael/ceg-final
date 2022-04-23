@@ -13,11 +13,12 @@
         
         @for ($i = 1; $i < 5; $i++)
             @php
-                $var = mt_rand(32, 57)
+                $var = rand(32, 56)
             @endphp
             
             @foreach ($barang as $item)
                 @if ($item->id == $var)
+                
                     <form action="{{ route('peserta.flip-card.post', $var) }}" method="POST" style="white-space: nowrap; display:inline-block">
                         @csrf
                         <button id="btnClick" onclick="click()" style="height: 8cm; width:5cm; margin:1cm" value="{{$item->id}}" type="submit"></button>
