@@ -163,8 +163,9 @@ https://www.tooplate.com/view/2115-marvel
 	<br>
 
 	<div id="particles-js"></div>
-	<div class="season">
-		@if ($currMonth->nama == "Spring")
+	@if (Auth::check())
+		<div class="season">
+		@if ($currMonth->nama == "Spring" )
 			<img src="mainweb/images/icon final/Spring-01.png" alt="Summer">
 		@elseif ($currMonth->nama == "Summer")
 		<img src="mainweb/images/icon final/Summer-01.png" alt="Summer">
@@ -174,6 +175,8 @@ https://www.tooplate.com/view/2115-marvel
 		<img src="mainweb/images/icon final/Winter-01.png" alt="Summer">
 		@endif
 	</div>
+	@endif
+	
 	<div class="container mt-5">
 		@guest
 			@yield('content')
