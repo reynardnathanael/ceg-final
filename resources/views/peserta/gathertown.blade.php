@@ -42,6 +42,18 @@
         .item-button:hover {
             background-color: #016635;
         }
+
+        table,
+        td,
+        th{
+            border: 2px solid;
+            width: 100%;
+            text-align: center;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
     </style>
 @endsection
 
@@ -120,6 +132,38 @@
     </div>
 @elseif($tipe == "link")
     {{-- LINK GATHER TOWN --}}
+    <div class="col-12 text-center">
+        <table style="width:100%; border:2px solid #01934c" class="table table-border">
+            <thead><tr><th style="width:100%; border:2px solid #01934c">Link Gathertown</th></tr></thead>
+            <tbody>
+                <tr>
+                <td><a href="https://app.gather.town/invite?token=-PSBPTlz7IrIqr5nQSsaG2IrpbVw774R" target="_blank" noopener>Pos 1-2</a>
+                </td>
+                </tr>
+                <tr>
+                <td>
+                    <a href="https://app.gather.town/invite?token=QAa1NzE-L6Ojjohtp6eeMe2ljoKBD3_P" target="_blank" noopener>Pos 3-4</a>
+                </td>
+                </tr>
+                <tr>
+                <td>
+                    <a href="https://app.gather.town/invite?token=wVZpSw1xS3liqS6eB6QbCXBgGESeR5DT" target="_blank" noopener>Pos 5-6</a>
+                </td>
+                </tr>
+                <tr>
+                <td>
+                    <a href="https://app.gather.town/invite?token=S2vUDsc-LWa_H9lEuRUeYkrt2WZUhTD0" target="_blank" noopener>Pos 7-8</a>
+                </td>
+                </tr>
+                <tr>
+                <td>
+                    <a href="https://app.gather.town/invite?token=GLq5r5QcNlsoPcLURyP4eHWo_EUj7mZB" target="_blank" noopener>Pos 9-10</a>
+                </td>
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
 @else
     <br>
     <br>
